@@ -9,8 +9,7 @@ public class BallsHandler
 
     public static void LoadContent()
     {
-        _balls = new List<Ball>();
-        _balls.Add(new Ball(Paddle.getPosition(), Paddle.getPaddleHeight(), Paddle.getDirection(), AttachedStatus.ATTACHED));
+        _balls = [new Ball(Paddle.getPosition(), Paddle.getPaddleHeight(), Paddle.getDirection(), AttachedStatus.ATTACHED)];
     }
 
     public static void Update(GameTime gameTime)

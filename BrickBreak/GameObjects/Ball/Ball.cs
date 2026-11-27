@@ -186,6 +186,10 @@ public class Ball
 
     public void Draw()
     {
+        // Draw shadow
+        _ballSprite.Draw(Core.SpriteBatch, _position + new Vector2(3, 3), Color.Black * 0.5f);
+
+        // Draw Sprite
         _ballSprite.Draw(Core.SpriteBatch, _position);
     }
 

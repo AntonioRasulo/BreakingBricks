@@ -578,6 +578,13 @@ public class GameScene : Scene
 
         Core.SpriteBatch.End();
 
+        Core.SpriteBatch.Begin( samplerState: SamplerState.PointClamp,
+                                sortMode: spriteSortMode);
+
+        BallsHandler.Draw();
+
+        Core.SpriteBatch.End();
+
         // Begin the sprite batch to prepare for rendering.
         Core.SpriteBatch.Begin( samplerState: SamplerState.PointClamp,
                                 sortMode: spriteSortMode,
@@ -585,8 +592,6 @@ public class GameScene : Scene
 
         // Update the colorMap
         _colorSwapMaterial.SetParameter("ColorMap", _colorMap);
-
-        BallsHandler.Draw();
 
         foreach(Brick brick in _bricks)
         {
