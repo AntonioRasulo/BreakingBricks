@@ -160,4 +160,10 @@ public class Brick
         return _position;
     }
 
+    public int RemoveBrick()
+    {
+        _numLives = 1;
+        return IsHit();
+    }
+
 }

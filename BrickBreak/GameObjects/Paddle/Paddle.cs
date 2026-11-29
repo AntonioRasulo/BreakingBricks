@@ -315,7 +315,7 @@ public class Paddle
                 updatePaddleSprite = false;
             break;
             case collectibleType.BALL_FIRE:
-                BallsHandler.MakeBallsFire();
+                BallsHandler.SetBallsFire(true);
                 updatePaddleSprite = false;
             break;
             case collectibleType.LIVES:

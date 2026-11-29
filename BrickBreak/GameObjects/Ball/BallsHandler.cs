@@ -7,6 +7,9 @@ public class BallsHandler
 {
     private static List<Ball> _balls;
 
+    private static float _ballsFireTimer = 0f;
+    private static readonly float BALLS_FIRE_TIME_DURATION = 10.0f;
+
     public static void LoadContent()
     {
         _balls = new List<Ball>();
@@ -28,6 +31,22 @@ public class BallsHandler
         {
             Ball.ResetDetach();
         }
+
+        float delta = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        if(_ballsFireTimer > 0)
+        {
+            _ballsFireTimer -= delta;
+            if(_ballsFireTimer <= 0)
+            {
+                _ballsFireTimer = 0;
+                foreach(Ball ball in _balls)
+                {
+                    ball.SetIsFire(false);
+                }
+            }
+        }
+
     }
 
     public static void RemoveBalls()
@@ -82,9 +101,16 @@ public class BallsHandler
 
     }
 
-    public static void MakeBallsFire()
+    public static void SetBallsFire(bool isFire)
     {
-        // TODO
+        foreach(Ball ball in _balls)
+        {
+            ball.SetIsFire(isFire);
+        }
+        if(isFire)
+        {
+            _ballsFireTimer = BALLS_FIRE_TIME_DURATION;
+        }
     }
 
 }
