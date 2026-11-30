@@ -476,9 +476,7 @@
 /build:images/Ball/ball_white_shaded_outline.png
 
 #begin images/Ball/FireEffect/FireEffect_atlas.xml
-/importer:XmlImporter
-/processor:PassThroughProcessor
-/build:images/Ball/FireEffect/FireEffect_atlas.xml
+/copy:images/Ball/FireEffect/FireEffect_atlas.xml
 
 #begin images/Ball/FireEffect/Group 6 - 4.png
 /importer:TextureImporter

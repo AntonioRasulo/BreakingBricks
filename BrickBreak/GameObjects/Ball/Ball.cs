@@ -25,6 +25,8 @@ public class Ball
 
     public static Texture2D whiteTexture;
 
+    public static Animation _fireAnimation;
+
     private Vector2 SCALE = new Vector2(0.03f, 0.03f);
 
     public bool toRemove {get; set;}
@@ -120,6 +122,11 @@ public class Ball
     public static void LoadContent()
     {
         whiteTexture = Core.Content.Load<Texture2D>("images/Ball/ball_white_shaded_outline");
+
+        TextureAtlas fireAtlas = TextureAtlas.FromFile(Core.Content, "images/Ball/FireEffect/FireEffect_atlas.xml");
+
+        _fireAnimation = fireAtlas.GetAnimation("fire_powerup_animation");
+
     }
 
     public void Update(GameTime gameTime, float paddleVelocity)
