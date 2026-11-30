@@ -475,6 +475,23 @@
 /processorParam:TextureFormat=Color
 /build:images/Ball/ball_white_shaded_outline.png
 
+#begin images/Ball/FireEffect/FireEffect_atlas.xml
+/importer:XmlImporter
+/processor:PassThroughProcessor
+/build:images/Ball/FireEffect/FireEffect_atlas.xml
+
+#begin images/Ball/FireEffect/Group 6 - 4.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:images/Ball/FireEffect/Group 6 - 4.png
+
 #begin images/bricks/bricks.png
 /importer:TextureImporter
 /processor:TextureProcessor

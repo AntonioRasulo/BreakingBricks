@@ -450,18 +450,31 @@ public class GameScene : Scene
 
                         if (collision)
                         {
-                            ball.CalculateBallBounce(brickBounds);
-                            _score += brick.IsHit();
+                            if(ball.IsFire())
+                            {
+                                _score += brick.RemoveBrick();
+                            }
+                            else
+                            {
+                                ball.CalculateBallBounce(brickBounds);
+                                _score += brick.IsHit();
+                                _smokeAnimations.Add(new Smoke(ball.getPosition()));
+                                _shakeTimerMs = SHAKE_TIME_MS;
+                            }
+
                             _ui.UpdateScoreText(_score);
                             if(brick.IsToRemove())
                             {
                                 Vector2 position = brick.GetPosition();
-                                Vector2 genPosition = new Vector2(position.X, position.Y + brickBounds.Height);
+                                Vector2 genPosition = new(position.X, position.Y + brickBounds.Height);
                                 CollectibleHandler.GenerateCollectible(genPosition);
                             }
-                            _smokeAnimations.Add(new Smoke(ball.getPosition()));
-                            _shakeTimerMs = SHAKE_TIME_MS;
-                            break;
+
+                            if(ball.IsFire() == false)
+                            {
+                                break;
+                            }
+
                         }
                     }
                 }

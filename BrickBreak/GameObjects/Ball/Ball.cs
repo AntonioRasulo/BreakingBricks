@@ -35,6 +35,8 @@ public class Ball
     
     private static Rectangle _roomBounds;
 
+    private bool _isFire;
+
     public Ball(Vector2 paddlePosition, float paddleHeight, float dirX, AttachedStatus attachStatus)
     {
         _ballSprite = new Sprite(whiteTexture)
@@ -392,6 +394,16 @@ public class Ball
     public Vector2 getDirection()
     {
         return new Vector2(_velocity.X / Math.Abs(_velocity.X), _velocity.Y / Math.Abs(_velocity.Y));
+    }
+
+    public bool IsFire()
+    {
+        return _isFire;
+    }
+
+    public void SetIsFire(bool isFire)
+    {
+        _isFire = isFire;
     }
 
 }
