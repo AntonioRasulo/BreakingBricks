@@ -20,6 +20,7 @@ public class Ball
     private Vector2 _velocity;
 
     private Sprite _ballSprite;
+    private AnimatedSprite _fireAnimatedSprite;
 
     private float _movementSpeed = 6.0f;
 
@@ -28,6 +29,7 @@ public class Ball
     public static Animation _fireAnimation;
 
     private Vector2 SCALE = new Vector2(0.03f, 0.03f);
+    private Vector2 FIRE_SCALE = new Vector2(1.5f, 1.5f);
 
     public bool toRemove {get; set;}
 
@@ -46,6 +48,16 @@ public class Ball
             Scale = SCALE
         };
         _ballSprite.CenterOrigin();
+
+        _fireAnimatedSprite = new AnimatedSprite(_fireAnimation)
+        {
+            Scale = FIRE_SCALE
+        };
+        _fireAnimatedSprite.CenterOrigin();
+        Vector2 fireAnimatedSpriteOrigin = _fireAnimatedSprite.Origin;
+        float fireAnimatedSpriteheight = _fireAnimatedSprite.Height;
+        fireAnimatedSpriteOrigin.Y += fireAnimatedSpriteheight*0.25f;
+        _fireAnimatedSprite.Origin = fireAnimatedSpriteOrigin;
 
         float yPositionOffset = paddleHeight * 0.5f + _ballSprite.Height * 0.5f;
 
@@ -191,6 +203,11 @@ public class Ball
             }
         }
 
+        if(_isFire)
+        {
+            _fireAnimatedSprite.Update(gameTime);
+        }
+
     }
 
     public void Draw()
@@ -200,6 +217,12 @@ public class Ball
 
         // Draw Sprite
         _ballSprite.Draw(Core.SpriteBatch, _position);
+
+        // Draw Fire Animation
+        if(_isFire)
+        {
+            _fireAnimatedSprite.Draw(Core.SpriteBatch, _position, Color.White * 0.5f);
+        }
     }
 
     public Circle GetBounds()

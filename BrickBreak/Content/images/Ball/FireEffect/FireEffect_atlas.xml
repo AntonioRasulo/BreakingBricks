@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas>
-    <Texture>images/PowerUp/BallsPowerUp/IdleLoop-Sheet</Texture>
+    <Texture>images/Ball/FireEffect/Group 6 - 4</Texture>
     <Regions>
         <Region name="fire1" x="4" y="7" width="24" height="41" />
         <Region name="fire2" x="36" y="6" width="22" height="42" />
@@ -12,7 +12,7 @@
         <Region name="fire8" x="228" y="1" width="24" height="46" />
     </Regions>
     <Animations>
-        <Animation name="fire_powerup_animation" delay="50">
+        <Animation name="fire_powerup_animation" delay="100">
             <Frame region="fire1" />
             <Frame region="fire2" />
             <Frame region="fire3" />
