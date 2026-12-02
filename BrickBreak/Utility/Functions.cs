@@ -37,4 +37,12 @@ public class Functions
         return (cornerDistanceSquare <= Math.Pow(circle.Radius, 2), PartCollided.ANGLE);
     }
 
+    public static double AngleBetweenVectors(Vector2 vector1, Vector2 vector2)
+    {
+        double sin = vector1.X * vector2.Y - vector2.X * vector1.Y;
+        double cos = vector1.X * vector2.X + vector1.Y * vector2.Y;
+
+        return Math.Atan2(sin, cos) * (180 / Math.PI);
+    }
+
 }

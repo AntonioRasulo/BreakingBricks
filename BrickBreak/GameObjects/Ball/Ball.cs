@@ -98,7 +98,7 @@ public class Ball
     {
         if(fromPaddle && angle !=45)
         {
-            angle -= (float)AngleBetween(Vector2.UnitX, _velocity);
+            angle -= (float)Functions.AngleBetweenVectors(Vector2.UnitX, _velocity);
             _velocity.Rotate((float)((Math.PI * angle)/180));
         }
 
@@ -109,6 +109,8 @@ public class Ball
         _velocity = Vector2.Reflect(_velocity, normal);
 
         calculateNewPosition();
+
+        SetFireAnimationRotation();
 
     }
 
@@ -378,14 +380,6 @@ public class Ball
         return false;
     }
 
-    public static double AngleBetween(Vector2 vector1, Vector2 vector2)
-    {
-        double sin = vector1.X * vector2.Y - vector2.X * vector1.Y;
-        double cos = vector1.X * vector2.X + vector1.Y * vector2.Y;
-
-        return Math.Atan2(sin, cos) * (180 / Math.PI);
-    }
-
     public AttachedStatus getAttachedStatus()
     {
         return _attachStatus;
@@ -434,6 +428,19 @@ public class Ball
     public void SetIsFire(bool isFire)
     {
         _isFire = isFire;
+        SetFireAnimationRotation();
+    }
+
+    private void SetFireAnimationRotation()
+    {
+        if(_isFire)
+        {
+            float fireSpriteAngle = (float)Functions.AngleBetweenVectors(Vector2.UnitX, _velocity);
+            fireSpriteAngle -= 90.0f;
+            fireSpriteAngle = (float)((Math.PI * fireSpriteAngle)/180);
+
+            _fireAnimatedSprite.Rotation = fireSpriteAngle;
+        }
     }
 
 }
