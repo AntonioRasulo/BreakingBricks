@@ -5,7 +5,7 @@ using MonoGameGum;
 
 namespace BrickBreak.UI;
 
-public class CreditsPanel : PangPanel
+public class CreditsPanel : BasePanel
 {
     AnimatedButton _backButton;
 

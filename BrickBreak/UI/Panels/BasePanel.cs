@@ -4,7 +4,7 @@ using MonoGameLibrary.Graphics;
 
 namespace BrickBreak.UI;
 
-public abstract class PangPanel
+public abstract class BasePanel
 {
     protected Panel _panel;
 
@@ -12,7 +12,7 @@ public abstract class PangPanel
 
     protected VolumeButton _volumeButton;
 
-    public PangPanel()
+    public BasePanel()
     {
         _panel = new Panel();
         _volumeButton = new VolumeButton();

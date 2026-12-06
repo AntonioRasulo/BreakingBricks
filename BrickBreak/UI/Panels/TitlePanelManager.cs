@@ -11,6 +11,7 @@ namespace BrickBreak.UI;
 public class TitlePanelManager
 {
     private static TitleScreenButtonsPanel _titleScreenButtonsPanel;
+    private static StartButtonsPanel _startButtonsPanel;
 
     private static OptionsPanel _optionsPanel;
     private static CreditsPanel _creditsPanel;
@@ -20,13 +21,14 @@ public class TitlePanelManager
 
     public static void LoadContent()
     {
-        PangPanel.LoadContent();
+        BasePanel.LoadContent();
         VolumeButton.LoadContent();
         _titleScreenButtonsPanel = new TitleScreenButtonsPanel();
+        _startButtonsPanel = new StartButtonsPanel();
         _optionsPanel = new OptionsPanel();
         _creditsPanel = new CreditsPanel();
         _controlPanel = new ControlPanel();
-        _titleScreenButtonsPanel.SetStartButtonFocus(true);
+        //_titleScreenButtonsPanel.SetStartButtonFocus(true);
     }
 
     public static void HandleStartClicked(object sender, EventArgs e)

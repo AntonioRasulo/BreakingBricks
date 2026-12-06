@@ -6,7 +6,7 @@ using MonoGameLibrary;
 
 namespace BrickBreak.UI;
 
-public class ControlPanel: PangPanel
+public class ControlPanel: BasePanel
 {
     private AnimatedButton _backButton;
 

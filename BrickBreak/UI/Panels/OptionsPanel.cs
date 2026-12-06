@@ -7,7 +7,7 @@ using System;
 
 namespace BrickBreak.UI;
 
-public class OptionsPanel: PangPanel
+public class OptionsPanel: BasePanel
 {
     private OptionsSlider sfxSlider;
     private OptionsSlider musicSlider;
