@@ -1,5 +1,6 @@
 using BrickBreak.Utility;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary;
 using MonoGameLibrary.Graphics;
@@ -40,6 +41,8 @@ public class Ball
     private static Rectangle _roomBounds;
 
     private bool _isFire;
+
+    private static SoundEffect _bounceSound;
 
     public Ball(Vector2 paddlePosition, float paddleHeight, float dirX, AttachedStatus attachStatus)
     {
@@ -96,9 +99,11 @@ public class Ball
 
     public void Bounce(Vector2 normal, bool fromPaddle = false, float angle = 45)
     {
+        Core.Audio.PlaySoundEffect(_bounceSound, 0.8f, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
+
         if(fromPaddle && angle !=45)
         {
-            angle -= (float)Functions.AngleBetweenVectors(Vector2.UnitX, _velocity);
+            angle -= (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
             _velocity.Rotate((float)((Math.PI * angle)/180));
         }
 
@@ -141,6 +146,7 @@ public class Ball
 
         _fireAnimation = fireAtlas.GetAnimation("fire_powerup_animation");
 
+        _bounceSound = Core.Content.Load<SoundEffect>("audio/Sound effects/BallBounce");
     }
 
     public void Update(GameTime gameTime, float paddleVelocity)
@@ -435,7 +441,7 @@ public class Ball
     {
         if(_isFire)
         {
-            float fireSpriteAngle = (float)Functions.AngleBetweenVectors(Vector2.UnitX, _velocity);
+            float fireSpriteAngle = (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
             fireSpriteAngle -= 90.0f;
             fireSpriteAngle = (float)((Math.PI * fireSpriteAngle)/180);
 

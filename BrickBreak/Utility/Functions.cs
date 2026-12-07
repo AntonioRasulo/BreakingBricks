@@ -12,8 +12,9 @@ public enum PartCollided
     ANGLE
 }
 
-public class Functions
+public class MathFunctions
 {
+    private static Random _randGen = new(); 
     public static (bool, PartCollided) AreIntersecting(Circle circle, Rectangle rectangle)
     {
         int distanceX = Math.Abs(circle.X - rectangle.Center.X);
@@ -43,6 +44,11 @@ public class Functions
         double cos = vector1.X * vector2.X + vector1.Y * vector2.Y;
 
         return Math.Atan2(sin, cos) * (180 / Math.PI);
+    }
+
+    public static double NextDouble(double min, double max)
+    {
+        return min + _randGen.NextDouble() *(max-min);
     }
 
 }

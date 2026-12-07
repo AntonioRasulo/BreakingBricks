@@ -25,6 +25,12 @@
 /processorParam:Quality=Best
 /build:audio/Music/MenuMusic.wav
 
+#begin audio/Sound effects/BallBounce.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:audio/Sound effects/BallBounce.wav
+
 #begin audio/Sound effects/Confirm 1.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor

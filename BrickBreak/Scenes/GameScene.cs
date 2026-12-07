@@ -121,8 +121,8 @@ public class GameScene : Scene
         // Initialize a new game to be played.
         InitializeNewGame();
 
-        _pausedTime = TimeSpan.Zero;
-        _lastStartPause = TimeSpan.Zero;
+        //_pausedTime = TimeSpan.Zero;
+        //_lastStartPause = TimeSpan.Zero;
 
     }
 
@@ -150,7 +150,8 @@ public class GameScene : Scene
     private void OnResumeButtonClicked(object sender, EventArgs args)
     {
         // Change the game state back to playing.
-        _state = GameState.Playing;
+        //_state = GameState.Playing;
+        TogglePause();
     }
 
     private void OnQuitButtonClicked(object sender, EventArgs args)
@@ -273,7 +274,7 @@ public class GameScene : Scene
         // If the pause button is pressed, toggle the pause state. TODO implement GameController
         if(Core.Input.Keyboard.WasKeyJustPressed(Keys.Escape) || Core.Input.GamePads[(int)PlayerIndex.One].WasButtonJustPressed(Buttons.Start))
         {
-            TogglePause(gameTime);
+            TogglePause();
         }
 
         // At this point, if the game is paused, just return back early.
@@ -336,20 +337,24 @@ public class GameScene : Scene
 
     }
 
-    private void TogglePause(GameTime gameTime)
+    private void TogglePause()
     {
         if (_state == GameState.Paused)
         {
+            Core.Audio.ResumeAudio();
+
             // We're now unpausing the game, so hide the pause panel.
             _ui.HidePausePanel();
 
             // And set the state back to playing.
             _state = GameState.Playing;
 
-            _lastStartPause = gameTime.ElapsedGameTime;
+            //_lastStartPause = gameTime.ElapsedGameTime;
         }
         else
         {
+            Core.Audio.PauseAudio();
+
             // We're now pausing the game, so show the pause panel.
             _ui.ShowPausePanel();
 
@@ -359,7 +364,7 @@ public class GameScene : Scene
             // Set the grayscale effect saturation to 1.0f
             _saturation = 1.0f;
 
-            _pausedTime += gameTime.ElapsedGameTime - _lastStartPause;
+            //_pausedTime += gameTime.ElapsedGameTime - _lastStartPause;
         }
     }
 
@@ -379,7 +384,7 @@ public class GameScene : Scene
                 /*Balls - paddle collision*/
                 bool collision = false;
                 PartCollided sideColl = PartCollided.NONE;
-                (collision, sideColl) = Functions.AreIntersecting(ballBounds, paddleBounds);
+                (collision, sideColl) = MathFunctions.AreIntersecting(ballBounds, paddleBounds);
 
                 if(collision && (ball.getPosition().Y < paddleBounds.Y))
                 {
@@ -426,7 +431,7 @@ public class GameScene : Scene
                     {
                         ball.CalculateBallBounce(paddleBounds, true);
                         _lastBallPaddleCollTime = gameTime.TotalGameTime;
-                        _pausedTime = TimeSpan.Zero;
+                        //_pausedTime = TimeSpan.Zero;
                         _smokeAnimations.Add(new Smoke(ballPosition));
                         _paddle.startTweenScale();
                         Vector2 collStrPos = new(ballPosition.X, ball.GetBounds().Top);
@@ -443,7 +448,7 @@ public class GameScene : Scene
                     {
                         collision = false;
                         sideColl = PartCollided.NONE;
-                        (collision, sideColl) = Functions.AreIntersecting(ballBounds, brickBounds);
+                        (collision, sideColl) = MathFunctions.AreIntersecting(ballBounds, brickBounds);
 
                         if (collision)
                         {

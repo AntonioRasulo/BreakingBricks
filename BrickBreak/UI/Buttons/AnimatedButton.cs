@@ -1,4 +1,5 @@
 using System;
+using BrickBreak.Utility;
 using Gum.DataTypes;
 using Gum.DataTypes.Variables;
 using Gum.Forms.Controls;
@@ -162,7 +163,7 @@ public class AnimatedButton : Button
 
         _lastSoundTime = now;
 
-        Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect);
+        Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
     }
 
     public new bool IsFocused

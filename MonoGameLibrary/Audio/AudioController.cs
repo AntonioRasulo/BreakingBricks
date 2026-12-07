@@ -125,6 +125,16 @@ public class AudioController : IDisposable
         return PlaySoundEffect(soundEffect, 1.0f, 0.0f, 0.0f, false);
     }
 
+    public SoundEffectInstance PlaySoundEffect(SoundEffect soundEffect, float pitch)
+    {
+        return PlaySoundEffect(soundEffect, 1.0f, pitch);
+    }
+
+    public SoundEffectInstance PlaySoundEffect(SoundEffect soundEffect, float volume, float pitch)
+    {
+        return PlaySoundEffect(soundEffect, volume, pitch, 0.0f, false);
+    }
+
     /// <summary>
     /// Plays the given sound effect with the specified properties.
     /// </summary>
