@@ -46,8 +46,8 @@ public class CreditsPanel : BasePanel
 
         /* Music */
         AddDescriptionText("Music: ", 25.0f, -135.0f);
-        AddContributorText("Zwinzler Games", 25.0f);
-        AddButton("https://zwinzlergames.itch.io/", itchLogo, itchLogo.Bounds, 0.015f, 26.0f, 60.0f);
+        AddContributorText("Soma Animus Games", 25.0f);
+        AddButton("https://soma-animus.itch.io/", itchLogo, itchLogo.Bounds, 0.015f, 26.0f, 80.0f);
 
         /* Balloon sounds */
         // AddDescriptionText("Game sound effects: ", 35.0f, -82.0f);
@@ -107,6 +107,7 @@ public class CreditsPanel : BasePanel
         contributorText.Anchor(Gum.Wireframe.Anchor.Top);
         contributorText.Y = yCoordinate;
         contributorText.X = xCoordinate;
+        contributorText.Color = Color.Navy;
         _panel.AddChild(contributorText);
     }
 
