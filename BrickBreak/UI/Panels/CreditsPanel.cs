@@ -23,7 +23,7 @@ public class CreditsPanel : BasePanel
         _backButton.Anchor(Gum.Wireframe.Anchor.BottomRight);
         _backButton.X = -28f;
         _backButton.Y = -20f;
-        _backButton.Click += TitlePanelManager.HandleOptionsButtonBack;
+        _backButton.Click += TitlePanelManager.HandleBackButton;
         _panel.AddChild(_backButton);
 
         Texture2D itchLogo = Core.Content.Load<Texture2D>("images/general/itch_logo");

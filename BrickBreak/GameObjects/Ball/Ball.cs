@@ -149,7 +149,7 @@ public class Ball
         {
             _position += new Vector2(paddleVelocity, 0f);
 
-            if(Moving.IsShootingPressed())
+            if(InputState.IsShootingPressed())
             {
                 float directionX = 0.0f;
                 float paddleX = Paddle.getPosition().X;
@@ -164,7 +164,7 @@ public class Ball
                 }
                 else
                 {
-                    directionX = (float)Moving.lastMovingDir;
+                    directionX = (float)InputState.lastMovingDir;
                     if(directionX == 0.0f || directionX == 1.0f)
                     {
                         directionX = 1.0f;

@@ -239,7 +239,7 @@ public class GameScene : Scene
 
     public override void Update(GameTime gameTime)
     {
-        Moving.readInput();
+        InputState.readInput();
 
         // Update the colorSwap material if it was changed
         _colorSwapMaterial.Update();
@@ -307,7 +307,7 @@ public class GameScene : Scene
         BallsHandler.RemoveBalls();
         _ui.UpdateLivesText(Paddle.getLives());
 
-        Moving.updatePrevInputState();
+        InputState.updatePrevInputState();
 
         if((BallsHandler.GetBallsCount() == 0) && (_paddle.isDead() == false))
         {

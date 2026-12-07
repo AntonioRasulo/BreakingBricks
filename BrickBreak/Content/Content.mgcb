@@ -117,6 +117,13 @@
 /processorParam:TextureFormat=Compressed
 /build:fonts/cartoonFonts/cartoon.spritefont
 
+#begin fonts/CrackedBold/CrackedBold.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:fonts/CrackedBold/CrackedBold.spritefont
+
 #begin fonts/mountain_and_nature/Mountain_and_Nature_small.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor

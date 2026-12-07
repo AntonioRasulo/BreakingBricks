@@ -143,7 +143,7 @@ public class Paddle
     public static void Update(GameTime gameTime)
     {
 
-        float direction = (float)Moving.IsMoving();
+        float direction = (float)InputState.IsMoving();
 
         Rectangle paddleBounds = getBounds();
 

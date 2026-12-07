@@ -67,7 +67,7 @@ public class OptionsPanel: BasePanel
         _optionsBackButton.Anchor(Gum.Wireframe.Anchor.BottomRight);
         _optionsBackButton.X = -28f;
         _optionsBackButton.Y = -10f;
-        _optionsBackButton.Click += TitlePanelManager.HandleOptionsButtonBack;
+        _optionsBackButton.Click += TitlePanelManager.HandleBackButton;
         _panel.AddChild(_optionsBackButton);
 
         // _leaderButton = new AnimatedButton(_GUIatlas);

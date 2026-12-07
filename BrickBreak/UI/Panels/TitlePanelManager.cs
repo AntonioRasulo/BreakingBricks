@@ -2,9 +2,8 @@ using Microsoft.Xna.Framework.Audio;
 using MonoGameLibrary;
 using BrickBreak.Scenes;
 using System;
-using BrickBreak.GameObjects;
 using BrickBreak.Config;
-using Microsoft.Xna.Framework;
+using BrickBreak.Utility;
 
 namespace BrickBreak.UI;
 
@@ -42,7 +41,7 @@ public class TitlePanelManager
         //Goat.playGoatSoundEffect();
 
         // Set the title panel to be invisible.
-        _titleScreenButtonsPanel.SetIsVisible(false);
+        _startButtonsPanel.SetIsVisible(false);
 
         _controlPanel.SetIsVisible(false);
 
@@ -56,19 +55,13 @@ public class TitlePanelManager
         Game1.exitGame = true;
     }
 
-    public static void HandleOptionsButtonBack(object sender, EventArgs e)
+    public static void HandleBackButton(object sender, EventArgs e)
     {
-        // A UI interaction occurred, play the sound effect
-        //Goat.playGoatSoundEffect();
-
-        // Set the options panel to be invisible.
         _optionsPanel.SetIsVisible(false);
 
         _creditsPanel.SetIsVisible(false);
 
-        // Set the title panel to be visible.
-        _titleScreenButtonsPanel.SetIsVisible(true);
-
+        _startButtonsPanel.SetIsVisible(true);
     }
 
     public static bool IsTitlePanelVisible()
@@ -78,7 +71,7 @@ public class TitlePanelManager
 
     public static void HandleCreditsClicked(object sender, EventArgs e)
     {
-        _titleScreenButtonsPanel.SetIsVisible(false);
+        _startButtonsPanel.SetIsVisible(false);
         _creditsPanel.SetIsVisible(true);
     }
 
@@ -88,9 +81,23 @@ public class TitlePanelManager
         _controlPanel.SetIsVisible(true);
     }
 
-    public static void Draw()
+    public static void DrawTitle()
     {
-        _titleScreenButtonsPanel.Draw();
+        _titleScreenButtonsPanel.DrawTitle();
+    }
+
+    public static void DrawPressText()
+    {
+        _titleScreenButtonsPanel.DrawPressText();
+    }
+
+    public static void Update()
+    {
+        if(_titleScreenButtonsPanel.IsVisible() && InputState.IsShootingPressed())
+        {
+            _titleScreenButtonsPanel.SetIsVisible(false);
+            _startButtonsPanel.SetIsVisible(true);
+        }
     }
 
 }

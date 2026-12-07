@@ -21,29 +21,35 @@ public class StartButtonsPanel: BasePanel
         _volumeButton.Anchor(Gum.Wireframe.Anchor.TopRight);
         _panel.AddChild(_volumeButton);
 
-        _creditsButton = new AnimatedButton(_GUIatlas);
-        _creditsButton.Anchor(Gum.Wireframe.Anchor.BottomLeft);
-        _creditsButton.Width = 50;
-        _creditsButton.Text = "Credits";
-        _creditsButton.Y = -18;
-        _creditsButton.Click += TitlePanelManager.HandleCreditsClicked;
-        _panel.AddChild(_creditsButton);
-
         _startButton = new AnimatedButton(_GUIatlas);
-        _startButton.Anchor(Gum.Wireframe.Anchor.Bottom);
-        _startButton.Y = -18;
-        _startButton.Width = 50;
+        _startButton.Anchor(Gum.Wireframe.Anchor.TopLeft);
+        _startButton.X = 10;
+        _startButton.Y = 20;
+        _startButton.Width = 80;
+        _startButton.MaxWidth = 80;
         _startButton.Text = "Start";
         _startButton.Click += TitlePanelManager.HandleStartClicked;
         _panel.AddChild(_startButton);
 
         _optionsButton = new AnimatedButton(_GUIatlas);
-        _optionsButton.Anchor(Gum.Wireframe.Anchor.BottomRight);
-        _optionsButton.Y = -18;
-        _optionsButton.Width = 50;
+        _optionsButton.Anchor(Gum.Wireframe.Anchor.TopLeft);
+        _optionsButton.X = 10;
+        _optionsButton.Y = 50;
+        _optionsButton.MaxWidth = 80;
+        _optionsButton.Width = 80;
         _optionsButton.Text = "Options";
         _optionsButton.Click += TitlePanelManager.HandleOptionsClicked;
         _panel.AddChild(_optionsButton);
+
+        _creditsButton = new AnimatedButton(_GUIatlas);
+        _creditsButton.Anchor(Gum.Wireframe.Anchor.TopLeft);
+        _creditsButton.MaxWidth = 80;
+        _creditsButton.Width = 80;
+        _creditsButton.Text = "Credits";
+        _creditsButton.X = 10;
+        _creditsButton.Y = 80;
+        _creditsButton.Click += TitlePanelManager.HandleCreditsClicked;
+        _panel.AddChild(_creditsButton);
 
         _backButton = new AnimatedButton(_GUIatlas);
         _backButton.Anchor(Gum.Wireframe.Anchor.BottomRight);

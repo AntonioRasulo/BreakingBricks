@@ -10,7 +10,7 @@ public enum MovingDir
     RIGHT = 1
 }
 
-public class Moving
+public class InputState
 {
     private static KeyboardState currentKeyboardState;
     private static GamePadState currentGamePadState;
@@ -63,7 +63,6 @@ public class Moving
 
     public static bool IsShootingPressed()
     {
-
         bool isButtonPressedKeyBoard = currentKeyboardState.IsKeyDown(Keys.Space) && previousKeyboardState.IsKeyUp(Keys.Space);
         bool isButtonPressedGamePad = currentGamePadState.IsButtonDown(Buttons.A) && previousGamePadState.IsButtonUp(Buttons.A);
         bool isButtonPressed = isButtonPressedKeyBoard || isButtonPressedGamePad;

@@ -82,7 +82,7 @@ public class TitleScene : Scene
     public override void Update(GameTime gameTime)
     {
         GumService.Default.Update(gameTime);
-        Moving.readInput();
+        InputState.readInput();
 
         foreach(Background bg in _levelBackground)
         {
@@ -93,7 +93,8 @@ public class TitleScene : Scene
 
         float spinAmount = -150;
         _3dMaterial.SetParameter("SpinAmount", spinAmount);
-        Moving.updatePrevInputState();
+        TitlePanelManager.Update();
+        InputState.updatePrevInputState();
     }
 
     public override void Draw(GameTime gameTime)
@@ -109,9 +110,15 @@ public class TitleScene : Scene
                                  rasterizerState: RasterizerState.CullNone,
                                  effect: _3dMaterial.Effect);
 
-        TitlePanelManager.Draw();
+        TitlePanelManager.DrawTitle();
 
         // Always end the sprite batch when finished.
+        Core.SpriteBatch.End();
+
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, rasterizerState: RasterizerState.CullNone);
+
+        TitlePanelManager.DrawPressText();
+
         Core.SpriteBatch.End();
 
         GumService.Default.Draw();
