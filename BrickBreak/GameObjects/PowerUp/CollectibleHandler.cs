@@ -117,6 +117,7 @@ public class CollectibleHandler
         ];
         _marbleBag = new MarbleBag<collectibleType>(_marbleBagContent);
 
+        _collectSound = Core.Content.Load<SoundEffect>("audio/Sound effects/Fruit collect 1");
     }
 
     public static void Update(GameTime gameTime)
@@ -176,16 +177,16 @@ public class CollectibleHandler
         }
     }
 
-    public static collectibleType CheckPaddleCollision(Rectangle charBounds)
+    public static collectibleType CheckPaddleCollision(Rectangle paddleBounds)
     {
         foreach(Collectible collectible in _collectibles)
         {
             Rectangle collectibleBounds = collectible.getBounds();
 
-            if (collectibleBounds.Intersects(charBounds))
+            if (collectibleBounds.Intersects(paddleBounds))
             {
                 Core.Input.GamePads[(int)PlayerIndex.One].SetVibration(0.1f, TimeSpan.FromMilliseconds(100));
-                //Core.Audio.PlaySoundEffect(_collectSound);
+                Core.Audio.PlaySoundEffect(_collectSound);
                 _collectibles.Remove(collectible);
                 return collectible.GetCollectibleType();
             }

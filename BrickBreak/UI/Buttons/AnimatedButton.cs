@@ -1,6 +1,4 @@
 using System;
-using System.Drawing;
-using BrickBreak.GameObjects;
 using Gum.DataTypes;
 using Gum.DataTypes.Variables;
 using Gum.Forms.Controls;
@@ -19,6 +17,8 @@ namespace BrickBreak.UI;
 /// </summary>
 public class AnimatedButton : Button
 {
+    private static double _lastSoundTime = -1;
+
     /// <summary>
     /// Creates a new AnimatedButton instance using graphics from the specified texture atlas.
     /// </summary>
@@ -134,9 +134,9 @@ public class AnimatedButton : Button
         // Add event handler for mouse hover focus.
         buttonVisual.RollOn += HandleRollOn;
 
-        //Click += PlayGoatSound;
+        Click += PlaySound;
 
-        //GotFocus += PlaySound;
+        GotFocus += PlaySound;
     }
 
     /// <summary>
@@ -154,6 +154,14 @@ public class AnimatedButton : Button
 
     protected void PlaySound(object sender, EventArgs e)
     {
+        double now = Environment.TickCount64 / 1000.0;
+
+        // Ignore duplicate triggers within 50ms (same frame / same interaction)
+        if (now - _lastSoundTime < 0.05)
+            return;
+
+        _lastSoundTime = now;
+
         Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect);
     }
 
