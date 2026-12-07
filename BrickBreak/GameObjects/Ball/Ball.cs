@@ -40,7 +40,7 @@ public class Ball
     
     private static Rectangle _roomBounds;
 
-    private bool _isFire;
+    private static bool _isFire;
 
     private static SoundEffect _bounceSound;
 
@@ -431,13 +431,12 @@ public class Ball
         return _isFire;
     }
 
-    public void SetIsFire(bool isFire)
+    public static void SetIsFire(bool isFire)
     {
         _isFire = isFire;
-        SetFireAnimationRotation();
     }
 
-    private void SetFireAnimationRotation()
+    public void SetFireAnimationRotation()
     {
         if(_isFire)
         {

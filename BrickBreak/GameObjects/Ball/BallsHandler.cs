@@ -39,10 +39,7 @@ public class BallsHandler
             if(_ballsFireTimer <= 0)
             {
                 _ballsFireTimer = 0;
-                foreach(Ball ball in _balls)
-                {
-                    ball.SetIsFire(false);
-                }
+                Ball.SetIsFire(false);
             }
         }
 
@@ -102,12 +99,14 @@ public class BallsHandler
 
     public static void SetBallsFire(bool isFire)
     {
-        foreach(Ball ball in _balls)
-        {
-            ball.SetIsFire(isFire);
-        }
+        Ball.SetIsFire(isFire);
+
         if(isFire)
         {
+            foreach(Ball ball in _balls)
+            {
+                ball.SetFireAnimationRotation();
+            }
             _ballsFireTimer = BALLS_FIRE_TIME_DURATION;
         }
     }
