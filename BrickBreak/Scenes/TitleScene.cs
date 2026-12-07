@@ -5,7 +5,6 @@ using MonoGameLibrary;
 using MonoGameLibrary.Content;
 using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Scenes;
-using Microsoft.Xna.Framework.Media;
 using MonoGameGum;
 using BrickBreak.UI;
 using BrickBreak.Utility;
@@ -52,9 +51,7 @@ public class TitleScene : Scene
 
         try
         {
-            // Load the background theme music
-            Song theme = Content.Load<Song>("audio/Music/3-Fall-evening-zwinzlergames");
-            //Core.Audio.PlaySong(theme);
+            MusicPlayer.Play("audio/Music/MenuMusic");
         }
         catch (Exception ex)
         {

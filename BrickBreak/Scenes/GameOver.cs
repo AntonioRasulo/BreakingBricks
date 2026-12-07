@@ -4,9 +4,9 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
-using Microsoft.Xna.Framework.Media;
 using System.Collections.Generic;
 using BrickBreak.Backgrounds;
+using BrickBreak.Utility;
 
 namespace BrickBreak.Scenes;
 
@@ -74,8 +74,7 @@ public class GameOver : Scene
         // Load the background theme music
         try
         {
-            Song theme = Content.Load<Song>("audio/Music/5-Spring2-anewday-zwinzlergames");
-            //Core.Audio.PlaySong(theme);
+            MusicPlayer.Play("audio/Music/MenuMusic");
         }
         catch (Exception ex)
         {

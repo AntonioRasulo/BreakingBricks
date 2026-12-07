@@ -7,7 +7,6 @@ using MonoGameLibrary.Content;
 using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Scenes;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework.Media;
 using BrickBreak.UI;
 using MonoGameGum;
 using BrickBreak.GameObjects;
@@ -164,9 +163,7 @@ public class GameScene : Scene
     {
         try
         {
-            // Load the background theme music
-            Song theme = Content.Load<Song>("audio/Music/4-Winter2-night-zwinzlergames");
-            //Core.Audio.PlaySong(theme);
+            MusicPlayer.Play("audio/Music/GameMusic");
         }
         catch (Exception ex)
         {
