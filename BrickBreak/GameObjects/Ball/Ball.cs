@@ -186,6 +186,7 @@ public class Ball
                 _velocity = new Vector2(directionX, -1) * _movementSpeed;
 
                 _attachStatus = AttachedStatus.FREE;
+                SetFireAnimationRotation();
             }
 
             if(_detach)
@@ -406,6 +407,7 @@ public class Ball
     public void Attach()
     {
         _attachStatus = AttachedStatus.ATTACHED;
+        SetFireAnimationRotation();
     }
 
     public static void Detach()
@@ -440,13 +442,20 @@ public class Ball
 
     public void SetFireAnimationRotation()
     {
-        if(_isFire)
+        if(_isFire == true)
         {
-            float fireSpriteAngle = (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
-            fireSpriteAngle -= 90.0f;
-            fireSpriteAngle = (float)((Math.PI * fireSpriteAngle)/180);
+            if(_attachStatus == AttachedStatus.FREE)
+            {
+                float fireSpriteAngle = (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
+                fireSpriteAngle -= 90.0f;
+                fireSpriteAngle = (float)((Math.PI * fireSpriteAngle)/180);
 
-            _fireAnimatedSprite.Rotation = fireSpriteAngle;
+                _fireAnimatedSprite.Rotation = fireSpriteAngle;
+            }
+            else
+            {
+                _fireAnimatedSprite.Rotation = 0.0f;
+            }
         }
     }
 
