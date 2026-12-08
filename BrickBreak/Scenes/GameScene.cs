@@ -622,11 +622,12 @@ public class GameScene : Scene
 
         // Draw lives sprite
         int roomWidth = Core.GraphicsDevice.PresentationParameters.BackBufferWidth;
-        float distanceFromTopWall = 23.0f;
-        float xOffset = 35.0f;
+        float distanceFromTopWall = 13.0f;
+        float xOffset = 60.0f;
         Vector2 livesSpritePosition = new Vector2(roomWidth * 0.5f - xOffset, distanceFromTopWall);
 
-        Core.SpriteBatch.Draw(Ball.whiteTexture, livesSpritePosition, Ball.whiteTexture.Bounds, Color.White, 0.0f, Vector2.Zero, new Vector2(0.05f, 0.05f), SpriteEffects.None, 0.0f);
+        Texture2D livesSprite = CollectibleHandler._livesSprite;
+        Core.SpriteBatch.Draw(livesSprite, livesSpritePosition, livesSprite.Bounds, Color.White, 0.0f, Vector2.Zero, new Vector2(1.5f, 1.5f), SpriteEffects.None, 0.0f);
 
         _paddle.Draw
         (

@@ -25,7 +25,7 @@ public class Ball
 
     private float _movementSpeed = 6.0f;
 
-    public static Texture2D whiteTexture;
+    private static Texture2D whiteTexture;
 
     public static Animation _fireAnimation;
 
