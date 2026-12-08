@@ -85,11 +85,9 @@ public class BallsHandler
         
         foreach(Ball ball in _balls)
         {
-            if(ball.getAttachedStatus() == AttachedStatus.FREE)
+            if (ball.getAttachedStatus() == AttachedStatus.FREE)
             {
-                Vector2 ballDirection = ball.getDirection();
-                Ball newBall = new Ball(ball.getPosition(), -ballDirection.X, ballDirection.Y);
-                newBalls.Add(newBall);
+                newBalls.Add(ball.CreateSplitBall());
             }
         }
 

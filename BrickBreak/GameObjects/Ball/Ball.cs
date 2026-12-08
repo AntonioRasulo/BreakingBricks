@@ -459,4 +459,35 @@ public class Ball
         }
     }
 
+    public Ball CreateSplitBall()
+    {
+        Vector2 flipX = new(-_velocity.X, _velocity.Y);
+        Vector2 flipY = new(_velocity.X, -_velocity.Y);
+
+        Vector2 first = _velocity.Y > 0 ? flipY : flipX;
+        Vector2 second = _velocity.Y > 0 ? flipX : flipY;
+
+        Vector2 newVelocity;
+        if (!HeadsIntoWall(first))
+            newVelocity = first;
+        else if (!HeadsIntoWall(second))
+            newVelocity = second;
+        else // corner: just open a small angle
+            newVelocity = Vector2.Transform(_velocity, Matrix.CreateRotationZ(MathHelper.ToRadians(20)));
+
+        Ball newBall = new Ball(_position, 0, 0);
+        newBall._velocity = newVelocity;
+        newBall.SetFireAnimationRotation();
+        return newBall;
+    }
+
+    private bool HeadsIntoWall(Vector2 velocity)
+    {
+        float margin = _ballSprite.Width * 3;
+
+        return (velocity.X < 0 && _position.X - _roomBounds.Left < margin)
+            || (velocity.X > 0 && _roomBounds.Right - _position.X < margin)
+            || (velocity.Y < 0 && _position.Y - _roomBounds.Top < margin);
+    }
+
 }
