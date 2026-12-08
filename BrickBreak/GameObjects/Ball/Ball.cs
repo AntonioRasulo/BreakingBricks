@@ -46,21 +46,7 @@ public class Ball
 
     public Ball(Vector2 paddlePosition, float paddleHeight, float dirX, AttachedStatus attachStatus)
     {
-        _ballSprite = new Sprite(whiteTexture)
-        {
-            Scale = SCALE
-        };
-        _ballSprite.CenterOrigin();
-
-        _fireAnimatedSprite = new AnimatedSprite(_fireAnimation)
-        {
-            Scale = FIRE_SCALE
-        };
-        _fireAnimatedSprite.CenterOrigin();
-        Vector2 fireAnimatedSpriteOrigin = _fireAnimatedSprite.Origin;
-        float fireAnimatedSpriteheight = _fireAnimatedSprite.Height;
-        fireAnimatedSpriteOrigin.Y += fireAnimatedSpriteheight*0.25f;
-        _fireAnimatedSprite.Origin = fireAnimatedSpriteOrigin;
+        InitializeBallSprites();
 
         float yPositionOffset = paddleHeight * 0.5f + _ballSprite.Height * 0.5f;
 
@@ -82,11 +68,8 @@ public class Ball
 
     public Ball(Vector2 ballPos, float dirX, float dirY)
     {
-        _ballSprite = new Sprite(whiteTexture)
-        {
-            Scale = SCALE
-        };
-        _ballSprite.CenterOrigin();
+        InitializeBallSprites();
+
         _position = ballPos;
 
         Vector2 direction = new(dirX, dirY);
@@ -95,6 +78,25 @@ public class Ball
         toRemove = false;
 
         _attachStatus = AttachedStatus.FREE;
+    }
+
+    private void InitializeBallSprites()
+    {
+        _ballSprite = new Sprite(whiteTexture)
+        {
+            Scale = SCALE
+        };
+        _ballSprite.CenterOrigin();
+
+        _fireAnimatedSprite = new AnimatedSprite(_fireAnimation)
+        {
+            Scale = FIRE_SCALE
+        };
+        _fireAnimatedSprite.CenterOrigin();
+        Vector2 fireAnimatedSpriteOrigin = _fireAnimatedSprite.Origin;
+        float fireAnimatedSpriteheight = _fireAnimatedSprite.Height;
+        fireAnimatedSpriteOrigin.Y += fireAnimatedSpriteheight*0.25f;
+        _fireAnimatedSprite.Origin = fireAnimatedSpriteOrigin;
     }
 
     public void Bounce(Vector2 normal, bool fromPaddle = false, float angle = 45)
