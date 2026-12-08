@@ -101,11 +101,15 @@ public class BallsHandler
 
         if(isFire)
         {
-            foreach(Ball ball in _balls)
-            {
-                ball.SetFireAnimationRotation();
-            }
             _ballsFireTimer = BALLS_FIRE_TIME_DURATION;
+        }
+    }
+
+    public static void RestoreVelocity()
+    {
+        foreach(Ball ball in _balls)
+        {
+            ball.RestoreVelocity();
         }
     }
 

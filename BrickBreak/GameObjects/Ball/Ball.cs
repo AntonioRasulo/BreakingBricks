@@ -117,8 +117,6 @@ public class Ball
 
         calculateNewPosition();
 
-        SetFireAnimationRotation();
-
     }
 
     private void calculateNewPosition(float moveFactor = 1.0f)
@@ -186,7 +184,6 @@ public class Ball
                 _velocity = new Vector2(directionX, -1) * _movementSpeed;
 
                 _attachStatus = AttachedStatus.FREE;
-                SetFireAnimationRotation();
             }
 
             if(_detach)
@@ -203,20 +200,17 @@ public class Ball
                 Vector2 PaddlePos = Paddle.getPosition();
 
                 Vector2 direction = PaddlePos - _position;
-                float distance = direction.Length();
                 direction.Normalize();
-                _position += direction * _movementSpeed;
+                _velocity = direction * _movementSpeed;
 
             }
-            else
-            {
-                _position += _velocity;
-            }
+            _position += _velocity;
         }
 
         if(_isFire)
         {
             _fireAnimatedSprite.Update(gameTime);
+            SetFireAnimationRotation();
         }
 
     }
@@ -407,7 +401,6 @@ public class Ball
     public void Attach()
     {
         _attachStatus = AttachedStatus.ATTACHED;
-        SetFireAnimationRotation();
     }
 
     public static void Detach()
@@ -442,20 +435,17 @@ public class Ball
 
     public void SetFireAnimationRotation()
     {
-        if(_isFire == true)
+        if (_attachStatus == AttachedStatus.FREE)
         {
-            if(_attachStatus == AttachedStatus.FREE)
-            {
-                float fireSpriteAngle = (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
-                fireSpriteAngle -= 90.0f;
-                fireSpriteAngle = (float)((Math.PI * fireSpriteAngle)/180);
+            float fireSpriteAngle = (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
+            fireSpriteAngle -= 90.0f;
+            fireSpriteAngle = (float)((Math.PI * fireSpriteAngle) / 180);
 
-                _fireAnimatedSprite.Rotation = fireSpriteAngle;
-            }
-            else
-            {
-                _fireAnimatedSprite.Rotation = 0.0f;
-            }
+            _fireAnimatedSprite.Rotation = fireSpriteAngle;
+        }
+        else
+        {
+            _fireAnimatedSprite.Rotation = 0.0f;
         }
     }
 
@@ -477,7 +467,6 @@ public class Ball
 
         Ball newBall = new Ball(_position, 0, 0);
         newBall._velocity = newVelocity;
-        newBall.SetFireAnimationRotation();
         return newBall;
     }
 
@@ -490,4 +479,13 @@ public class Ball
             || (velocity.Y < 0 && _position.Y - _roomBounds.Top < margin);
     }
 
+    public void RestoreVelocity()
+    {
+        Vector2 direction = new()
+        {
+            X = _velocity.X / Math.Abs(_velocity.X),
+            Y = _velocity.Y / Math.Abs(_velocity.Y)
+        };
+        _velocity = direction * _movementSpeed;
+    }
 }

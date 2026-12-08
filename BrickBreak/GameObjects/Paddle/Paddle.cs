@@ -198,6 +198,10 @@ public class Paddle
             if(_powerUpSpecialTimer <= 0)
             {
                 _powerUpSpecialTimer = 0;
+                if(_specialState == SpecialState.MAGNETIC)
+                {
+                    BallsHandler.RestoreVelocity();
+                }
                 setSpecialState(SpecialState.NONE);
             }
         }
