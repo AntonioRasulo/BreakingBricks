@@ -719,6 +719,8 @@ public class GameScene : Scene
 
         if(_paddle.isDead())
         {
+            Paddle.ResetPowerUpTimers();
+            BallsHandler.ResetPowerUpTimers();
             Core.ChangeScene(new GameOver(_score));
         }
     }

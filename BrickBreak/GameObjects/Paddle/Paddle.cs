@@ -412,4 +412,11 @@ public class Paddle
         return _clampingXFactor * _scale.X;
     }
 
+    public static void ResetPowerUpTimers()
+    {
+        _powerUpSpeedTimer = 0f;
+        _powerUpSizeTimer = 0f;
+        _powerUpSpecialTimer = 0f;
+    }
+
 }
