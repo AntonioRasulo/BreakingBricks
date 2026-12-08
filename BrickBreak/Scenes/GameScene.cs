@@ -452,18 +452,22 @@ public class GameScene : Scene
 
                         if (collision)
                         {
+                            int ScoreToAdd = 0;
                             if(ball.IsFire())
                             {
-                                _score += brick.RemoveBrick();
+                                ScoreToAdd += brick.RemoveBrick();
                             }
                             else
                             {
                                 ball.CalculateBallBounce(brickBounds);
-                                _score += brick.IsHit();
+                                ScoreToAdd += brick.IsHit();
                                 _smokeAnimations.Add(new Smoke(ball.getPosition()));
                                 _shakeTimerMs = SHAKE_TIME_MS;
                             }
 
+                            _score += ScoreToAdd;
+                            Vector2 collStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
+                            _collStr = new CollisionString(ScoreToAdd.ToString(), collStrPos);
                             _ui.UpdateScoreText(_score);
                             if(brick.IsToRemove())
                             {

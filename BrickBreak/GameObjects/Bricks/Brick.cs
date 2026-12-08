@@ -93,7 +93,7 @@ public class Brick
         {
           {"small", BrickType.SMALL},
           {"big", BrickType.BIG},
-          {"square", BrickType.SQUARE}  
+          {"square", BrickType.SQUARE}
         };
 
         foreach (var (typeStr, typeEnum) in stringToBrickType)
@@ -130,15 +130,13 @@ public class Brick
     public int IsHit()
     {
         int returnScore = _brickScore;
+        _brickScore *= 2;
         _numLives--;
         if(_numLives != 0)
         {
             _brickSprite.Region = _brickTextures[_color][_type][(NumCollisions)_numLives];
         }
-        else
-        {
-            _brickScore *= 2;
-        }
+
         return returnScore;
     }
 
