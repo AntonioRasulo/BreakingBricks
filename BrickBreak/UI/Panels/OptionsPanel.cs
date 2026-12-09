@@ -128,8 +128,7 @@ public class OptionsPanel: BasePanel
     private void HandleSfxSliderChangeCompleted(object sender, EventArgs e)
     {
         // Play the UI Sound effect so the player can hear the difference in audio.
-        //Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect);
-        //Goat.playGoatSoundEffect();
+        Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect);
     }
 
     public new void SetIsVisible(bool isVisible)

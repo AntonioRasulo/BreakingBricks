@@ -197,11 +197,6 @@ public class CollectibleHandler
 
     }
 
-    public static void PlayCollectibleSound()
-    {
-        //Core.Audio.PlaySoundEffect(_collectSound);
-    }
-
     public static void ResetMarbleBag()
     {
         _marbleBag.Reset(_marbleBagContent);
