@@ -272,7 +272,6 @@ public class GameSceneUI : ContainerRuntime
     private void OnResumeButtonClicked(object sender, EventArgs args)
     {
         // Button was clicked, play the ui sound effect for auditory feedback.
-        //Goat.playGoatSoundEffect();
 
         // Since the resume button was clicked, we need to hide the pause panel.
         HidePausePanel();
@@ -286,9 +285,6 @@ public class GameSceneUI : ContainerRuntime
 
     private void OnRetryButtonClicked(object sender, EventArgs args)
     {
-        // Button was clicked, play the ui sound effect for auditory feedback.
-        //Goat.playGoatSoundEffect();
-
         // Since the retry button was clicked, we need to hide the game over panel.
         HideGameOverPanel();
 
@@ -301,9 +297,6 @@ public class GameSceneUI : ContainerRuntime
 
     private void OnQuitButtonClicked(object sender, EventArgs args)
     {
-        // Button was clicked, play the ui sound effect for auditory feedback.
-        //Goat.playGoatSoundEffect();
-
         // Both panels have a quit button, so hide both panels
         HidePausePanel();
         HideGameOverPanel();

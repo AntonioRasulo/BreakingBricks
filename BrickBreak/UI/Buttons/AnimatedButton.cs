@@ -148,11 +148,6 @@ public class AnimatedButton : Button
         IsFocused = true;
     }
 
-    // protected void PlayGoatSound(object sender, EventArgs e)
-    // {
-    //     Goat.playGoatSoundEffect();
-    // }
-
     protected void PlaySound(object sender, EventArgs e)
     {
         double now = Environment.TickCount64 / 1000.0;

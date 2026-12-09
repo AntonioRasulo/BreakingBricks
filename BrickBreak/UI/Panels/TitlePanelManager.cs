@@ -37,9 +37,6 @@ public class TitlePanelManager
 
     public static void HandleOptionsClicked(object sender, EventArgs e)
     {
-        // A UI interaction occurred, play the sound effect
-        //Goat.playGoatSoundEffect();
-
         // Set the title panel to be invisible.
         _startButtonsPanel.SetIsVisible(false);
 
