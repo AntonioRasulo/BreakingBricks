@@ -365,7 +365,7 @@ public class GameScene : Scene
         }
     }
 
-    private void CollisionChecks(GameTime gameTime)
+   private void CollisionChecks(GameTime gameTime)
     {
         Rectangle paddleBounds = Paddle.getBounds();
 
@@ -373,190 +373,114 @@ public class GameScene : Scene
 
         foreach(Ball ball in balls)
         {
-            bool paddleBallCollision = false;
-            if(ball.getAttachedStatus() == AttachedStatus.FREE)
+            if(ball.toRemove || ball.getAttachedStatus() != AttachedStatus.FREE)
             {
-                Circle ballBounds = ball.GetBounds();
+                continue;
+            }
 
-                /*Balls - paddle collision*/
-                bool collision = false;
-                PartCollided sideColl = PartCollided.NONE;
-                (collision, sideColl) = MathFunctions.AreIntersecting(ballBounds, paddleBounds);
-
-                if(collision && (ball.getPosition().Y < paddleBounds.Y))
+            /* Balls - Bricks collision */
+            if(ball.IsFire())
+            {
+                // Fire ball: destroys every brick it touches and doesn't bounce.
+                foreach(Brick brick in _bricks)
                 {
-                    paddleBallCollision = true;
-                    Vector2 ballPosition = ball.getPosition();
+                    if(!brick.IsToRemove() && ball.Intersects(brick.GetBounds()))
+                    {
+                        OnBrickHit(ball, brick, brick.RemoveBrick());
+                    }
+                }
+            }
+            else
+            {
+                // Normal ball: only the closest brick counts, otherwise touching two bricks
+                // at once would reflect the ball twice and send it back into them.
+                Brick closestBrick = null;
+                float closestDistSq = float.MaxValue;
+
+                foreach(Brick brick in _bricks)
+                {
+                    if(brick.IsToRemove())
+                    {
+                        continue;
+                    }
+
+                    Rectangle brickBounds = brick.GetBounds();
+                    if(ball.Intersects(brickBounds))
+                    {
+                        float distSq = ball.DistanceSquaredTo(brickBounds);
+                        if(distSq < closestDistSq)
+                        {
+                            closestDistSq = distSq;
+                            closestBrick = brick;
+                        }
+                    }
+                }
+
+                if(closestBrick != null)
+                {
+                    ball.CollideWithRectangle(closestBrick.GetBounds());
+                    OnBrickHit(ball, closestBrick, closestBrick.IsHit());
+                    _smokeAnimations.Add(new Smoke(ball.getPosition()));
+                    _shakeTimerMs = SHAKE_TIME_MS;
+                }
+            }
+
+            /* Balls - walls collision */
+            bool wasRemoved = ball.toRemove;
+            Vector2 prevPos = ball.getPosition();
+            ball.CollideWithWalls();
+
+            if(!wasRemoved && ball.toRemove)
+            {
+                _score -= LOST_BALL_SCORE;
+                if(_score < 0)
+                    _score = 0;
+                _ui.UpdateScoreText(_score);
+                continue;
+            }
+
+            if(ball.getPosition() != prevPos)
+            {
+                _smokeAnimations.Add(new Smoke(ball.getPosition()));
+            }
+
+            /* Balls - paddle collision */
+            if(ball.Intersects(paddleBounds))
+            {
+                Vector2 ballPosition = ball.getPosition();
+                bool hitFromTop = ballPosition.Y < paddleBounds.Center.Y;
+
+                if(hitFromTop)
+                {
                     if(Paddle.isSitcky())
                     {
-                        ball.Attach();
-                        bool posChanged = false;
-                        if(ballBounds.Bottom > paddleBounds.Top)
-                        {
-                            ballPosition.Y -= ballBounds.Bottom - paddleBounds.Top;
-                            posChanged = true;
-                        }
-                        if(ballBounds.Left < paddleBounds.Right && ballBounds.Right > paddleBounds.Right)
-                        {
-                            ballPosition.X += paddleBounds.Right - ballBounds.Left;
-                            posChanged = true;
-                        }
-                        if(ballBounds.Right > paddleBounds.Left && ballBounds.Left < ballBounds.Left)
-                        {
-                            ballPosition.X -= ballBounds.Right - paddleBounds.Left;
-                            posChanged = true;
-                        }
-                        if(posChanged == true)
-                        {
-                            float distanceX = Math.Abs(ballPosition.X - Paddle.getPosition().X);
-                            float clampingXFactor = Paddle.getClampingXFactor();
-                            if(distanceX > clampingXFactor)
-                            {
-                                if(ballPosition.X > Paddle.getPosition().X)
-                                {
-                                    ballPosition.X = Paddle.getPosition().X + clampingXFactor;
-                                }
-                                else
-                                {
-                                    ballPosition.X = Paddle.getPosition().X - clampingXFactor;
-                                }
-                            }
-                            ball.setPosition(ballPosition);
-                        }
+                        ball.AttachToPaddle(paddleBounds, Paddle.getClampingXFactor());
                     }
                     else
                     {
-                        ball.CalculateBallBounce(paddleBounds, true);
+                        ball.BounceOnPaddleTop(paddleBounds);
                         _lastBallPaddleCollTime = gameTime.TotalGameTime;
-                        //_pausedTime = TimeSpan.Zero;
-                        _smokeAnimations.Add(new Smoke(ballPosition));
+                        _smokeAnimations.Add(new Smoke(ball.getPosition()));
                         _paddle.startTweenScale();
-                        Vector2 collStrPos = new(ballPosition.X, ball.GetBounds().Top);
+                        Vector2 collStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
                         _collStr.Add(new CollisionString("Pow", collStrPos, Color.White, true));
                     }
                 }
-
-                /*Balls - Bricks collision*/
-                foreach(Brick brick in _bricks)
+                else
                 {
-                    Rectangle brickBounds = brick.GetBounds();
+                    // Side (or lower) hit: plain bounce, the ball is pushed out of the paddle.
+                    ball.CollideWithRectangle(paddleBounds);
 
-                    if(!brick.IsToRemove())
+                    // The paddle may have pushed the ball into a wall: walls win,
+                    // and if the ball is now squeezed between paddle and wall we put it
+                    // on top of the paddle instead of letting it glitch through the wall.
+                    ball.CollideWithWalls();
+                    if(!ball.toRemove && ball.Intersects(paddleBounds))
                     {
-                        collision = false;
-                        sideColl = PartCollided.NONE;
-                        (collision, sideColl) = MathFunctions.AreIntersecting(ballBounds, brickBounds);
-
-                        if (collision)
-                        {
-                            int ScoreToAdd = 0;
-                            if(ball.IsFire())
-                            {
-                                ScoreToAdd += brick.RemoveBrick();
-                            }
-                            else
-                            {
-                                ball.CalculateBallBounce(brickBounds);
-                                ScoreToAdd += brick.IsHit();
-                                _smokeAnimations.Add(new Smoke(ball.getPosition()));
-                                _shakeTimerMs = SHAKE_TIME_MS;
-                            }
-
-                            _score += ScoreToAdd;
-                            Vector2 scoreStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
-                            Color colorStrScore = Color.Green;
-                            switch(ScoreToAdd)
-                            {
-                                case 10:
-                                colorStrScore = Color.Yellow;
-                                break;
-                                case 20:
-                                colorStrScore = Color.Red;
-                                break;
-                            }
-                            _collStr.Add(new CollisionString(ScoreToAdd.ToString(), scoreStrPos, colorStrScore, false));
-                            _ui.UpdateScoreText(_score);
-                            if(brick.IsToRemove())
-                            {
-                                Vector2 position = brick.GetPosition();
-                                Vector2 genPosition = new(position.X, position.Y + brickBounds.Height);
-                                CollectibleHandler.GenerateCollectible(genPosition);
-                            }
-
-                            if(ball.IsFire() == false)
-                            {
-                                break;
-                            }
-
-                        }
+                        ball.BounceOnPaddleTop(paddleBounds);
                     }
-                }
-            //}
-        //}
-
-        /*Balls - walls collision*/
-        //foreach(Ball ball in _balls)
-        //{ /*Balls - walls collision*/
-            // if(ball.getAttachedStatus() == AttachedStatus.FREE)
-            // {
-                //Circle ballBounds = ball.GetBounds();
-
-                if (ballBounds.Top < _roomBounds.Top)
-                {
-                    ball.Bounce(Vector2.UnitY);
-                    _smokeAnimations.Add(new Smoke(ball.getPosition()));
-                }
-                else if (ballBounds.Bottom > _roomBounds.Bottom)
-                {
-                    ball.toRemove = true;
-                    // if(BallsHandler.GetBallsCount() == 0)
-                    // {
-                    //     int paddleLives = _paddle.getLives();
-                    //     paddleLives--;
-                    //     _paddle.setLives(paddleLives);
-                    //     _ui.UpdateLivesText(paddleLives);
-                    // }
-                    _score -= LOST_BALL_SCORE;
-                    if(_score < 0)
-                        _score = 0;
-                    _ui.UpdateScoreText(_score);
-                }
-
-                if (ballBounds.Left < _roomBounds.Left)
-                {
-                    ball.Bounce(Vector2.UnitX);
-                    _smokeAnimations.Add(new Smoke(ball.getPosition()));
-                }
-                else if (ballBounds.Right > _roomBounds.Right)
-                {
-                    ball.Bounce(-Vector2.UnitX);
-                    _smokeAnimations.Add(new Smoke(ball.getPosition()));
-                }
-
-                /* Avoid ball entering in tilemap */
-                if(paddleBallCollision)
-                {
-                    Vector2 ballPos = ball.getPosition();
-                    bool posChanged = false;
-                    // Check if ball is inside tilemap
-                    if(ballBounds.Right < _roomBounds.Left)
-                    {
-                        ballPos.X = _roomBounds.Left + ballBounds.Radius;
-                        posChanged = true;
-                    }
-                    else if(ballBounds.Left> _roomBounds.Right)
-                    {
-                        ballPos.X = _roomBounds.Right - ballBounds.Radius;
-                        posChanged = true;
-                    }
-                    if(posChanged)
-                    {
-                        ballPos.Y -= ballBounds.Radius * 2;
-                    }
-                    ball.setPosition(ballPos);
                 }
             }
-            
         }
 
         /* Paddle - Collectible collision */
@@ -567,6 +491,32 @@ public class GameScene : Scene
             _paddle.hitPowerUp(collectibleCollided);
         }
 
+    }
+
+    private void OnBrickHit(Ball ball, Brick brick, int scoreToAdd)
+    {
+        _score += scoreToAdd;
+
+        Vector2 scoreStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
+        Color colorStrScore = Color.Green;
+        switch(scoreToAdd)
+        {
+            case 10:
+            colorStrScore = Color.Yellow;
+            break;
+            case 20:
+            colorStrScore = Color.Red;
+            break;
+        }
+        _collStr.Add(new CollisionString(scoreToAdd.ToString(), scoreStrPos, colorStrScore, false));
+        _ui.UpdateScoreText(_score);
+
+        if(brick.IsToRemove())
+        {
+            Vector2 position = brick.GetPosition();
+            Vector2 genPosition = new(position.X, position.Y + brick.GetBounds().Height);
+            CollectibleHandler.GenerateCollectible(genPosition);
+        }
     }
 
     public override void Draw(GameTime gameTime)

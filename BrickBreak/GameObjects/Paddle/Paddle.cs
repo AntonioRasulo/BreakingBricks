@@ -202,6 +202,11 @@ public class Paddle
                 {
                     BallsHandler.RestoreVelocity();
                 }
+                else if(_specialState == SpecialState.STICKY)
+                {
+                    // Release the balls stuck on the paddle when the sticky power-up ends.
+                    Ball.Detach();
+                }
                 setSpecialState(SpecialState.NONE);
             }
         }
@@ -270,7 +275,7 @@ public class Paddle
 
     public bool isDead()
     {
-        return (_lives == 0);
+        return (_lives <= 0);
     }
 
     public void hitPowerUp(collectibleType type)
@@ -369,6 +374,7 @@ public class Paddle
     public void startTweenScale()
     {
         _tweenTimer = tweenTimeMs;
+        restoreScale(); // always tween from the base scale: no compounding on quick consecutive hits
         float scaleX = _paddleSprite.Scale.X;
         float scaleY = _paddleSprite.Scale.Y;
         float newScaleX = scaleX + (scaleX * tweenPercentage) * 0.01f;

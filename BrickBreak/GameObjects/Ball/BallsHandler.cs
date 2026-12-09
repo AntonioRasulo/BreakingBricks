@@ -47,8 +47,8 @@ public class BallsHandler
 
     public static void RemoveBalls()
     {
-        _balls.RemoveAll(ball => ball.toRemove);
-        if (_balls.Count == 0)
+        int removed = _balls.RemoveAll(ball => ball.toRemove);
+        if (removed > 0 && _balls.Count == 0)
         {
             int paddleLives = Paddle.getLives();
             paddleLives--;

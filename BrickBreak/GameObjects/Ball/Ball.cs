@@ -44,6 +44,17 @@ public class Ball
 
     private static SoundEffect _bounceSound;
 
+    // The ball can never travel flatter than this (|vy| / speed), otherwise it
+    // could bounce horizontally between the walls for ages.
+    private const float MIN_VERTICAL_RATIO = 0.25f;
+
+    // Bounce angle (measured from the vertical) when hitting the very edge of the paddle.
+    // 0 degrees = straight up when hitting the centre.  Tweak to taste.
+    private const float MAX_PADDLE_ANGLE_DEG = 60.0f;
+
+    // Constant speed of the ball ((±6, -6) diagonal: 6 * sqrt(2)).
+    private float Speed => _movementSpeed * 1.41421356f;
+
     public Ball(Vector2 paddlePosition, float paddleHeight, float dirX, AttachedStatus attachStatus)
     {
         InitializeBallSprites();
@@ -99,45 +110,6 @@ public class Ball
         _fireAnimatedSprite.Origin = fireAnimatedSpriteOrigin;
     }
 
-    public void Bounce(Vector2 normal, bool fromPaddle = false, float angle = 45)
-    {
-        Core.Audio.PlaySoundEffect(_bounceSound, 0.8f, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
-
-        if(fromPaddle && angle !=45)
-        {
-            angle -= (float)MathFunctions.AngleBetweenVectors(Vector2.UnitX, _velocity);
-            _velocity.Rotate((float)((Math.PI * angle)/180));
-        }
-
-        // Normalize before reflecting
-        normal.Normalize();
-
-        // Apply reflection based on the normal.
-        _velocity = Vector2.Reflect(_velocity, normal);
-
-        calculateNewPosition();
-
-    }
-
-    private void calculateNewPosition(float moveFactor = 1.0f)
-    {
-        Vector2 newPosition = _position;
-
-        //Adjust the position based on the normal to prevent sticking to walls.
-        if(_velocity.Y != 0)
-        {
-            newPosition.Y += _velocity.Y /Math.Abs(_velocity.Y) * moveFactor * (_ballSprite.Height * 0.5f);
-        }
-
-        if(_velocity.X != 0)
-        {
-            newPosition.X += _velocity.X /Math.Abs(_velocity.X)  * moveFactor * (_ballSprite.Height * 0.5f);
-        }
-
-        // Apply the new position
-        _position = Vector2.Lerp(_position, newPosition, 0.5f);
-    }
-
     public static void LoadContent()
     {
         whiteTexture = Core.Content.Load<Texture2D>("images/Ball/ball_white_shaded_outline");
@@ -181,7 +153,7 @@ public class Ball
                     }
                 }
 
-                _velocity = new Vector2(directionX, -1) * _movementSpeed;
+                SetVelocity(new Vector2(directionX, -1));
 
                 _attachStatus = AttachedStatus.FREE;
             }
@@ -189,7 +161,7 @@ public class Ball
             if(_detach)
             {
                 _attachStatus = AttachedStatus.FREE;
-                CalculateBallBounce(Paddle.getBounds(), true);
+                BounceOnPaddleTop(Paddle.getBounds());
             }
         }
 
@@ -198,10 +170,14 @@ public class Ball
             if(Paddle.isMagnetic() && _velocity.Y > 0f)
             {
                 Vector2 PaddlePos = Paddle.getPosition();
-
                 Vector2 direction = PaddlePos - _position;
-                direction.Normalize();
-                _velocity = direction * _movementSpeed;
+
+                // Avoid NaN when the ball is (almost) exactly on the paddle centre.
+                if(direction.LengthSquared() > 1f)
+                {
+                    direction.Normalize();
+                    _velocity = direction * Speed;
+                }
 
             }
             _position += _velocity;
@@ -237,152 +213,6 @@ public class Ball
         return new Circle((int)_position.X, (int)_position.Y, radius);
     }
 
-    public Rectangle GetRectangleBounds()
-    {
-        Rectangle bounds = new Rectangle(
-            (int)(_position.X - _ballSprite.Width*0.5f),
-            (int)(_position.Y - _ballSprite.Height*0.5f),
-            (int)_ballSprite.Width,
-            (int)_ballSprite.Height
-        );
-
-        return bounds;
-    }
-
-    public void CalculateBallBounce(Rectangle paddleBounds, bool isPaddle = false)
-    {
-        float normalX = 0f;
-        float normalY = 0f;
-        bool insidePaddle = false;
-
-        while(normalX ==0 && normalY==0)
-        {
-            float ballCenterX = _position.X;
-            float ballCenterY = _position.Y;
-
-            if (ballCenterY < paddleBounds.Top)
-            {
-                normalY = -1f;
-            }
-            else if (ballCenterY > paddleBounds.Bottom)
-            {
-                normalY = 1f;
-            }
-
-            if (ballCenterX > paddleBounds.Right)
-            {
-                normalX = 1f;
-            }
-            else if (ballCenterX < paddleBounds.Left)
-            {
-                normalX = -1f;
-            }
-
-            if(normalX != 0 || normalY != 0)
-            {
-                break;
-            }
-
-            if(isPaddle)
-            {
-                _position.Y = paddleBounds.Top - _ballSprite.Height * 0.5f;
-                if(_position.X > paddleBounds.Center.X)
-                {
-                    _position.X = paddleBounds.Right + _ballSprite.Width * 0.5f;
-                }
-                else
-                {
-                    _position.X = paddleBounds.Left - _ballSprite.Width * 0.5f;
-                }
-
-                normalY = -1;
-                insidePaddle = true;
-            }
-            else
-            {
-                while (isBallInside(paddleBounds, _position))
-                {
-
-                    if (_velocity.X != 0)
-                    {
-                        _position.X += -(_velocity.X / Math.Abs(_velocity.X)) * _ballSprite.Width /** 0.5f*/;
-                    }
-
-                    if (_velocity.Y != 0)
-                    {
-                        _position.Y += -(_velocity.Y / Math.Abs(_velocity.Y)) * _ballSprite.Height /** 0.5f*/;
-                    }
-
-                }
-            }
-
-        }
-
-        Vector2 normal = new Vector2(normalX, normalY);
-
-        if(normalX != 0 && normalY != 0 && isPaddle == false)
-        {
-            _velocity.X = Math.Abs(_velocity.X) * normal.X / Math.Abs(normal.X);
-            _velocity.Y = Math.Abs(_velocity.Y) * normal.Y / Math.Abs(normal.Y);
-            calculateNewPosition();
-        }
-        else if (isPaddle == true && insidePaddle == false)
-        {
-            float paddleSize = paddleBounds.Width; //204 when normal
-            float paddleX = paddleBounds.X + paddleBounds.Width * 0.5f;
-            float xDist = Math.Abs(_position.X - paddleX);
-            float minThresh = (paddleSize * 10) / 100;
-            float stdAngle = 45.0f;
-            float minAngle = 30.0f;
-            float halfPad = paddleSize * 0.5f;
-            float maxAngle = 80.0f;
-            float retAngle = stdAngle;
-
-            // 30 + (30 * ((sogliaMinima-xDist))/(soglia - halfPad) <-- formula
-            if(xDist >= minThresh)
-            {
-                float numAngle = (maxAngle - minAngle) * (minThresh - xDist);
-                float denAngle = (minThresh - halfPad);
-                retAngle = minAngle + numAngle / denAngle;
-            }
-
-            if (minThresh < paddleX - _position.X && retAngle != 45)
-            {
-                retAngle += 90;
-            }
-
-            Bounce(normal, true, retAngle);
-
-        }
-        else if (insidePaddle)
-        {
-            if(_position.X > paddleBounds.X)
-            {
-                _velocity = new Vector2(_movementSpeed, -_movementSpeed);
-            }
-            else
-            {
-                _velocity = new Vector2(-_movementSpeed, -_movementSpeed);
-            }
-
-        }
-        else
-        {
-            Bounce(normal);
-        }
-    }
-
-    private bool isBallInside(Rectangle paddleBounds, Vector2 position)
-    {
-        float ballX = position.X;
-        float ballY = position.Y;
-        if(ballX < paddleBounds.Right && ballX > paddleBounds.Left && ballY > paddleBounds.Top && ballY < paddleBounds.Bottom)
-        {
-            return true;
-        }
-        return false;
-    }
-
     public AttachedStatus getAttachedStatus()
     {
         return _attachStatus;
@@ -391,16 +221,6 @@ public class Ball
     public Vector2 getPosition()
     {
         return _position;
-    }
-
-    public void setPosition(Vector2 position)
-    {
-        _position = position;
-    }
-
-    public void Attach()
-    {
-        _attachStatus = AttachedStatus.ATTACHED;
     }
 
     public static void Detach()
@@ -416,11 +236,6 @@ public class Ball
     public static void setRoomBounds(Rectangle bounds)
     {
         _roomBounds = bounds;
-    }
-
-    public Vector2 getDirection()
-    {
-        return new Vector2(_velocity.X / Math.Abs(_velocity.X), _velocity.Y / Math.Abs(_velocity.Y));
     }
 
     public bool IsFire()
@@ -488,4 +303,187 @@ public class Ball
         };
         _velocity = direction * _movementSpeed;
     }
+
+    /// <summary>
+    /// Circle vs rectangle response. The normal is the direction from the closest point of
+    /// the rectangle to the ball centre:
+    ///  - hitting a face gives an axis-aligned normal (classic bounce),
+    ///  - hitting a corner gives a diagonal normal, so the ball really bounces off the corner
+    ///    instead of going back the way it came.
+    /// The ball is also pushed out of the rectangle so it can never stay stuck inside.
+    /// </summary>
+    public bool CollideWithRectangle(Rectangle rect)
+    {
+        float r = GetBounds().Radius;
+        float closestX = MathHelper.Clamp(_position.X, rect.Left, rect.Right);
+        float closestY = MathHelper.Clamp(_position.Y, rect.Top, rect.Bottom);
+
+        Vector2 diff = _position - new Vector2(closestX, closestY);
+        float distSq = diff.LengthSquared();
+
+        if(distSq >= r * r)
+        {
+            return false;
+        }
+
+        Vector2 normal;
+
+        if(distSq > 1e-6f)
+        {
+            float dist = MathF.Sqrt(distSq);
+            normal = diff / dist;
+            _position += normal * (r - dist);
+        }
+        else
+        {
+            // Centre is inside the rectangle: leave through the nearest face.
+            float toLeft = _position.X - rect.Left;
+            float toRight = rect.Right - _position.X;
+            float toTop = _position.Y - rect.Top;
+            float toBottom = rect.Bottom - _position.Y;
+            float min = MathF.Min(MathF.Min(toLeft, toRight), MathF.Min(toTop, toBottom));
+
+            if(min == toTop)
+            {
+                normal = -Vector2.UnitY;
+                _position.Y = rect.Top - r;
+            }
+            else if(min == toBottom)
+            {
+                normal = Vector2.UnitY;
+                _position.Y = rect.Bottom + r;
+            }
+            else if(min == toLeft)
+            {
+                normal = -Vector2.UnitX;
+                _position.X = rect.Left - r;
+            }
+            else
+            {
+                normal = Vector2.UnitX;
+                _position.X = rect.Right + r;
+            }
+        }
+
+        Reflect(normal);
+        return true;
+    }
+
+    /// <summary>
+    /// Reflects the velocity on the given (unit) normal, but only if the ball is
+    /// actually moving against it. This prevents the "double bounce" that sends the
+    /// ball back into the thing it just left.
+    /// </summary>
+    private bool Reflect(Vector2 normal)
+    {
+        if (Vector2.Dot(_velocity, normal) >= 0f)
+        {
+            return false;
+        }
+
+        SetVelocity(Vector2.Reflect(_velocity, normal));
+        PlayBounceSound();
+        return true;
+    }
+
+    /// <summary>
+    /// Sets the velocity from a direction: always constant speed, never too flat,
+    /// never a zero vector.
+    /// </summary>
+    private void SetVelocity(Vector2 direction)
+    {
+        if(direction.LengthSquared() < 1e-6f)
+        {
+            direction = new Vector2(1, -1);
+        }
+
+        direction.Normalize();
+
+        if(Math.Abs(direction.Y) < MIN_VERTICAL_RATIO)
+        {
+            float signY = direction.Y < 0 ? -1f : 1f;
+            float signX = direction.X < 0 ? -1f : 1f;
+            direction.Y = signY * MIN_VERTICAL_RATIO;
+            direction.X = signX * MathF.Sqrt(1f - MIN_VERTICAL_RATIO * MIN_VERTICAL_RATIO);
+        }
+
+        _velocity = direction * Speed;
+    }
+
+    private void PlayBounceSound()
+    {
+        Core.Audio.PlaySoundEffect(_bounceSound, 0.8f, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
+    }
+
+    /// <summary>
+    /// Walls and ceiling bounce (position is clamped so the ball can't stay inside them).
+    /// Falling below the room marks the ball as toRemove.
+    /// </summary>
+    public void CollideWithWalls()
+    {
+        float r = GetBounds().Radius;
+
+        if(_position.X - r < _roomBounds.Left)
+        {
+            _position.X = _roomBounds.Left + r;
+            Reflect(Vector2.UnitX);
+        }
+        else if(_position.X + r > _roomBounds.Right)
+        {
+            _position.X = _roomBounds.Right - r;
+            Reflect(-Vector2.UnitX);
+        }
+
+        if(_position.Y - r < _roomBounds.Top)
+        {
+            _position.Y = _roomBounds.Top + r;
+            Reflect(Vector2.UnitY);
+        }
+        else if(_position.Y + r > _roomBounds.Bottom)
+        {
+            toRemove = true;
+        }
+    }
+
+    /// <summary>
+    /// Bounce on the top of the paddle. The outgoing angle depends only on where the ball
+    /// is relative to the paddle centre: centre = straight up, edges = MAX_PADDLE_ANGLE_DEG
+    /// from the vertical (towards the side that was hit).
+    /// </summary>
+    public void BounceOnPaddleTop(Rectangle paddleBounds)
+    {
+        float half = paddleBounds.Width * 0.5f;
+        float relative = MathHelper.Clamp((_position.X - paddleBounds.Center.X) / half, -1f, 1f);
+        float angle = MathHelper.ToRadians(relative * MAX_PADDLE_ANGLE_DEG);
+
+        _position.Y = paddleBounds.Top - GetBounds().Radius;
+        SetVelocity(new Vector2(MathF.Sin(angle), -MathF.Cos(angle)));
+        PlayBounceSound();
+    }
+
+    /// <summary>Squared distance between the ball centre and the closest point of the rectangle (0 if the centre is inside).</summary>
+    public float DistanceSquaredTo(Rectangle rect)
+    {
+        float closestX = MathHelper.Clamp(_position.X, rect.Left, rect.Right);
+        float closestY = MathHelper.Clamp(_position.Y, rect.Top, rect.Bottom);
+        return Vector2.DistanceSquared(_position, new Vector2(closestX, closestY));
+    }
+
+    public bool Intersects(Rectangle rect)
+    {
+        float r = GetBounds().Radius;
+        return DistanceSquaredTo(rect) < r * r;
+    }
+
+    /// <summary>Sticky paddle: put the ball on top of the paddle and attach it.</summary>
+    public void AttachToPaddle(Rectangle paddleBounds, float maxOffsetX)
+    {
+        _position.Y = paddleBounds.Top - GetBounds().Radius;
+
+        float centerX = paddleBounds.Center.X;
+        _position.X = MathHelper.Clamp(_position.X, centerX - maxOffsetX, centerX + maxOffsetX);
+
+        _attachStatus = AttachedStatus.ATTACHED;
+    }
+
 }
