@@ -19,25 +19,30 @@ public class CollisionString
     private static float SPEED_UP = 0.25F;
 
     private static float lastRotation;
-    private float _rotation;
+    private float _rotation = 0f;
 
-    public CollisionString(String str, Vector2 position)
+    private Color _color;
+
+    public CollisionString(String str, Vector2 position, Color color, bool rotate)
     {
         _string = str;
         _position = position;
         _screenTime = TIME_ON_SCREEN_MS;
         _size = _font.MeasureString(_string);
         //_position.X -= _size.X * 0.5f;
+        _color = color;
 
-        _rotation = lastRotation switch
+        if(rotate)
         {
-            -45 => 0,
-            0 => 45,
-            _ => -45
-        };
+            _rotation = lastRotation switch
+            {
+                -45 => 0,
+                0 => 45,
+                _ => -45
+            };
 
-        lastRotation = _rotation;
-
+            lastRotation = _rotation;
+        }
     }
 
     public static void LoadContent()
@@ -58,7 +63,7 @@ public class CollisionString
     public void Draw()
     {
         Vector2 originRotation = new(_size.X * 0.5f, 0.0f);
-        Core.SpriteBatch.DrawString(_font, _string, _position, Color.White, _rotation, originRotation, 1.0f, SpriteEffects.None, 0f);
+        Core.SpriteBatch.DrawString(_font, _string, _position, _color, _rotation, originRotation, 1.0f, SpriteEffects.None, 0f);
     }
 
     public bool IsComplete()

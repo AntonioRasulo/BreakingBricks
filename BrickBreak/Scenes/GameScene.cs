@@ -76,7 +76,7 @@ public class GameScene : Scene
     private TimeSpan _lastStartPause;
 
     private List<Smoke> _smokeAnimations;
-    private CollisionString _collStr;
+    private List<CollisionString> _collStr;
 
     private float _shakeTimerMs = 0.0f;
     private const float SHAKE_TIME_MS = 100.0f;
@@ -197,7 +197,7 @@ public class GameScene : Scene
 
         _bricks = new List<Brick>();
         _smokeAnimations = new List<Smoke>();
-        _collStr = null;
+        _collStr = new List<CollisionString>();
         _randomOffset = new Random();
 
         float initialPlatformPosY = Core.GraphicsDevice.PresentationParameters.BackBufferHeight * 0.5f;
@@ -326,14 +326,11 @@ public class GameScene : Scene
 
         _smokeAnimations.RemoveAll(smoke => smoke.isAnimationComplete());
 
-        if(_collStr != null)
+        foreach(CollisionString str in _collStr)
         {
-            _collStr.Update(gameTime);
-            if(_collStr.IsComplete())
-            {
-                _collStr = null;
-            }
+            str.Update(gameTime);
         }
+        _collStr.RemoveAll(str => str.IsComplete());
 
     }
 
@@ -435,7 +432,7 @@ public class GameScene : Scene
                         _smokeAnimations.Add(new Smoke(ballPosition));
                         _paddle.startTweenScale();
                         Vector2 collStrPos = new(ballPosition.X, ball.GetBounds().Top);
-                        _collStr = new CollisionString("Pow", collStrPos);
+                        _collStr.Add(new CollisionString("Pow", collStrPos, Color.White, true));
                     }
                 }
 
@@ -466,8 +463,18 @@ public class GameScene : Scene
                             }
 
                             _score += ScoreToAdd;
-                            Vector2 collStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
-                            _collStr = new CollisionString(ScoreToAdd.ToString(), collStrPos);
+                            Vector2 scoreStrPos = new(ball.getPosition().X, ball.GetBounds().Top);
+                            Color colorStrScore = Color.Green;
+                            switch(ScoreToAdd)
+                            {
+                                case 10:
+                                colorStrScore = Color.Yellow;
+                                break;
+                                case 20:
+                                colorStrScore = Color.Red;
+                                break;
+                            }
+                            _collStr.Add(new CollisionString(ScoreToAdd.ToString(), scoreStrPos, colorStrScore, false));
                             _ui.UpdateScoreText(_score);
                             if(brick.IsToRemove())
                             {
@@ -602,6 +609,11 @@ public class GameScene : Scene
 
         BallsHandler.Draw();
 
+        foreach(CollisionString str in _collStr)
+        {
+            str.Draw();
+        }
+
         Core.SpriteBatch.End();
 
         // Begin the sprite batch to prepare for rendering.
@@ -621,8 +633,6 @@ public class GameScene : Scene
         {
             smoke.Draw();
         }
-
-        _collStr?.Draw();
 
         // Draw lives sprite
         int roomWidth = Core.GraphicsDevice.PresentationParameters.BackBufferWidth;
