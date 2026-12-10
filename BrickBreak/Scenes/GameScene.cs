@@ -586,8 +586,8 @@ public class GameScene : Scene
 
         // Draw lives sprite
         int roomWidth = Core.GraphicsDevice.PresentationParameters.BackBufferWidth;
-        float distanceFromTopWall = 13.0f;
-        float xOffset = 60.0f;
+        float distanceFromTopWall = 25.0f;
+        float xOffset = 45.0f;
         Vector2 livesSpritePosition = new Vector2(roomWidth * 0.5f - xOffset, distanceFromTopWall);
 
         Texture2D livesSprite = CollectibleHandler._livesSprite;

@@ -118,11 +118,11 @@ public class GameSceneUI : ContainerRuntime
         TextRuntime text = new TextRuntime();
         text.Anchor(Gum.Wireframe.Anchor.Top);
         text.WidthUnits = DimensionUnitType.RelativeToChildren;
-        text.Y = 5.0f;
+        text.Y = 7.0f;
         text.X = 10.0f;
         text.UseCustomFont = true;
-        text.CustomFontFile = @"fonts/04b_30.fnt";
-        text.FontScale = 0.25f;
+        text.CustomFontFile = @"fonts/CrackedBold.fnt";
+        text.FontScale = 0.15f;
         text.Text = string.Format(s_livesFormat, 0);
 
         return text;
@@ -134,10 +134,10 @@ public class GameSceneUI : ContainerRuntime
         text.Anchor(Gum.Wireframe.Anchor.TopLeft);
         text.WidthUnits = DimensionUnitType.RelativeToChildren;
         text.X = 20.0f;
-        text.Y = 5.0f;
+        text.Y = 7.0f;
         text.UseCustomFont = true;
-        text.CustomFontFile = @"fonts/04b_30.fnt";
-        text.FontScale = 0.25f;
+        text.CustomFontFile = @"fonts/CrackedBold.fnt";
+        text.FontScale = 0.15f;
         text.Text = string.Format(s_scoreFormat, 0);
 
         return text;
@@ -151,10 +151,10 @@ public class GameSceneUI : ContainerRuntime
         text.Anchor(Gum.Wireframe.Anchor.TopRight);
         text.WidthUnits = DimensionUnitType.RelativeToChildren;
         text.X = -20.0f;
-        text.Y = 5.0f;
+        text.Y = 7.0f;
         text.UseCustomFont = true;
-        text.CustomFontFile = @"fonts/04b_30.fnt";
-        text.FontScale = 0.25f;
+        text.CustomFontFile = @"fonts/CrackedBold.fnt";
+        text.FontScale = 0.15f;
         text.Text = string.Format(s_timeFormat, (int)_timer);
 
         return text;
@@ -185,9 +185,9 @@ public class GameSceneUI : ContainerRuntime
         TextRuntime text = new TextRuntime();
         text.Text = "PAUSED";
         text.UseCustomFont = true;
-        text.CustomFontFile = "fonts/04b_30.fnt";
-        text.FontScale = 0.5f;
-        text.X = 10.0f;
+        text.CustomFontFile = "fonts/CrackedBold.fnt";
+        text.FontScale = 0.35f;
+        text.X = 15.0f;
         text.Y = 10.0f;
         panel.AddChild(text);
 
@@ -240,8 +240,8 @@ public class GameSceneUI : ContainerRuntime
         text.Text = "GAME OVER";
         text.WidthUnits = DimensionUnitType.RelativeToChildren;
         text.UseCustomFont = true;
-        text.CustomFontFile = "fonts/04b_30.fnt";
-        text.FontScale = 0.5f;
+        text.CustomFontFile = "fonts/CrackedBold.fnt";
+        text.FontScale = 0.25f;
         text.X = 10.0f;
         text.Y = 10.0f;
         panel.AddChild(text);

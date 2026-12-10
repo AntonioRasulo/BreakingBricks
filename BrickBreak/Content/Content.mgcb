@@ -43,36 +43,6 @@
 /processorParam:Quality=Best
 /build:audio/Sound effects/Fruit collect 1.wav
 
-#begin audio/Sound effects/GoatSound/goat1.mp3
-/importer:Mp3Importer
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:audio/Sound effects/GoatSound/goat1.mp3
-
-#begin audio/Sound effects/GoatSound/goat2.mp3
-/importer:Mp3Importer
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:audio/Sound effects/GoatSound/goat2.mp3
-
-#begin audio/Sound effects/GoatSound/goat3.mp3
-/importer:Mp3Importer
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:audio/Sound effects/GoatSound/goat3.mp3
-
-#begin audio/Sound effects/GoatSound/goat4.mp3
-/importer:Mp3Importer
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:audio/Sound effects/GoatSound/goat4.mp3
-
-#begin audio/Sound effects/GoatSound/goat5.mp3
-/importer:Mp3Importer
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:audio/Sound effects/GoatSound/goat5.mp3
-
 #begin effects/colorSwapEffect.fx
 /importer:EffectImporter
 /processor:EffectProcessor
@@ -116,6 +86,9 @@
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /build:fonts/cartoonFonts/cartoon.spritefont
+
+#begin fonts/CrackedBold.fnt
+/copy:fonts/CrackedBold.fnt
 
 #begin fonts/CrackedBold/CrackedBold.spritefont
 /importer:FontDescriptionImporter
@@ -977,6 +950,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:images/UI/atlas.png
+
+#begin images/UI/CrackedBold.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:images/UI/CrackedBold.png
 
 #begin images/UI/GUI_atlas.xml
 /copy:images/UI/GUI_atlas.xml
