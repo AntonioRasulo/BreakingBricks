@@ -22,7 +22,7 @@ public class GameOver : Scene
     private SpriteFont _font;
 
     // The font used to render the title text.
-    private SpriteFont _font5x;
+    private SpriteFont _font3x;
 
     private Vector2 _gameOverTextPosition;
 
@@ -53,12 +53,12 @@ public class GameOver : Scene
         Core.ExitOnEscape = true;
 
         // Set the position and origin for the game over text.
-        Vector2 size = _font5x.MeasureString(GAME_OVER_TEXT);
+        Vector2 size = _font3x.MeasureString(GAME_OVER_TEXT);
         _gameOverTextPosition = new Vector2(640, 120);
         _gameOverTextOrigin = size * 0.5f;
 
         // Set the position and origin for the score text.
-        size = _font5x.MeasureString(SCORE_TEXT);
+        size = _font3x.MeasureString(SCORE_TEXT);
         _scoreTextPosition = new Vector2(640, 320);
         _scoreTextOrigin = size * 0.5f;
 
@@ -85,7 +85,7 @@ public class GameOver : Scene
         _font = Core.Content.Load<SpriteFont>("fonts/CrackedBold/CrackedBold");
 
         // Load the font for the title text.
-        _font5x = Content.Load<SpriteFont>("fonts/CrackedBold/CrackedBold_Big");
+        _font3x = Content.Load<SpriteFont>("fonts/CrackedBold/CrackedBold_Big");
 
         List<Texture2D> clouds = new List<Texture2D>();
 
@@ -136,17 +136,17 @@ public class GameOver : Scene
 
         // Draw the Dungeon text slightly offset from it is original position and
         // with a transparent color to give it a drop shadow.
-        Core.SpriteBatch.DrawString(_font5x, GAME_OVER_TEXT, _gameOverTextPosition + new Vector2(10, 10), dropShadowColor, 0.0f, _gameOverTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
+        Core.SpriteBatch.DrawString(_font3x, GAME_OVER_TEXT, _gameOverTextPosition + new Vector2(10, 10), dropShadowColor, 0.0f, _gameOverTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
 
         // Draw the Dungeon text on top of that at its original position.
-        Core.SpriteBatch.DrawString(_font5x, GAME_OVER_TEXT, _gameOverTextPosition, Color.White, 0.0f, _gameOverTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
+        Core.SpriteBatch.DrawString(_font3x, GAME_OVER_TEXT, _gameOverTextPosition, Color.White, 0.0f, _gameOverTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
 
         // Draw the Slime text slightly offset from it is original position and
         // with a transparent color to give it a drop shadow.
-        Core.SpriteBatch.DrawString(_font5x, SCORE_TEXT, _scoreTextPosition + new Vector2(10, 10), dropShadowColor, 0.0f, _scoreTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
+        Core.SpriteBatch.DrawString(_font3x, SCORE_TEXT, _scoreTextPosition + new Vector2(10, 10), dropShadowColor, 0.0f, _scoreTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
 
         // Draw the Slime text on top of that at its original position.
-        Core.SpriteBatch.DrawString(_font5x, SCORE_TEXT, _scoreTextPosition, Color.White, 0.0f, _scoreTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
+        Core.SpriteBatch.DrawString(_font3x, SCORE_TEXT, _scoreTextPosition, Color.White, 0.0f, _scoreTextOrigin, 1.0f, SpriteEffects.None, 1.0f);
 
         // Draw the press enter text.
         Core.SpriteBatch.DrawString(_font, PRESS_ENTER_TEXT, _pressEnterPosition, Color.White, 0.0f, _pressEnterOrigin, 1.0f, SpriteEffects.None, 0.0f);
