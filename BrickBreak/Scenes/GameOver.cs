@@ -82,10 +82,10 @@ public class GameOver : Scene
         }
 
         // Load the font for the standard text.
-        _font = Core.Content.Load<SpriteFont>("fonts/mountain_and_nature/Mountain_and_Nature_small");
+        _font = Core.Content.Load<SpriteFont>("fonts/CrackedBold/CrackedBold");
 
         // Load the font for the title text.
-        _font5x = Content.Load<SpriteFont>("fonts/mountain_and_nature/Mountain_and_Nature");
+        _font5x = Content.Load<SpriteFont>("fonts/CrackedBold/CrackedBold_Big");
 
         List<Texture2D> clouds = new List<Texture2D>();
 

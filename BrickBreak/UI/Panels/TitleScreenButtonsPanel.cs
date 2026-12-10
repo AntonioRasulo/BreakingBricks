@@ -10,7 +10,7 @@ public class TitleScreenButtonsPanel : BasePanel
 
     private const string TITLE_TEXT = "Brick\nBreak";
 
-    private const string PRESS_TEXT = "Press x or space to continue";
+    private const string PRESS_TEXT = "Press confirm to continue";
 
     // The position to draw the monogame text at.
     private Vector2 _titleTextPos;
