@@ -148,7 +148,7 @@ public class AnimatedButton : Button
         IsFocused = true;
     }
 
-    protected void PlaySound(object sender, EventArgs e)
+    private void PlaySound(object sender, EventArgs e)
     {
         double now = Environment.TickCount64 / 1000.0;
 

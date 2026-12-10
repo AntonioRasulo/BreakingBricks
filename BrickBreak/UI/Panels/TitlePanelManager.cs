@@ -32,7 +32,7 @@ public class TitlePanelManager
 
     public static void HandleStartClicked(object sender, EventArgs e)
     {
-        Core.ChangeScene(new GameScene(LevelConfig.STARTING_LEVEL));
+        Core.ChangeScene(new LevelMapScene());
     }
 
     public static void HandleOptionsClicked(object sender, EventArgs e)
