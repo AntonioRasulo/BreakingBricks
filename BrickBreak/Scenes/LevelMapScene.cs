@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGameGum;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
+using System;
 
 namespace BrickBreak.Scenes;
 
@@ -22,6 +23,15 @@ public class LevelMapScene : Scene
     public override void LoadContent()
     {
         GumService.Default.Root.Children.Clear();
+
+        try
+        {
+            MusicPlayer.Play("audio/Music/GameMusic");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to load theme music: {ex.Message}");
+        }
 
         Texture2D levelMapTexture = Content.Load<Texture2D>("images/LevelMaps/UrbanCityMap");
         _map = new Background(levelMapTexture, 0.0f);

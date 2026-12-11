@@ -16,6 +16,18 @@ public class LevelMapButton: Button
     private static double _lastSoundTime = -1;
 
     private static Texture2D _circleDisabled;
+    private static Texture2D _circleNoStars;
+    private static Texture2D _circleBronze;
+    private static Texture2D _circleSilver;
+    private static Texture2D _circleGold;
+    private static Texture2D _pathDisabled;
+    private static Texture2D _pathEnabled;
+    private static Texture2D _starEmpty;
+    private static Texture2D _starFull;
+    private static Texture2D _zeroStarFull;
+    private static Texture2D _oneStarFull;
+    private static Texture2D _twoStarFull;
+    private static Texture2D _threeStarFull;
 
     private int _level;
 
@@ -76,6 +88,18 @@ public class LevelMapButton: Button
     public static void LoadContent()
     {
         _circleDisabled = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleDisabled");
+        _circleNoStars = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleNoStars");
+        _circleBronze = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleBronze");
+        _circleSilver = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleSilver");
+        _circleGold = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleGold");
+        _pathDisabled = Core.Content.Load<Texture2D>("images/LevelMaps/UI/Dot");
+        _pathEnabled = Core.Content.Load<Texture2D>("images/LevelMaps/UI/DotPath");
+        _starEmpty = Core.Content.Load<Texture2D>("images/LevelMaps/UI/StarEmpty");
+        _starFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/StarFull");
+        _zeroStarFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/ZeroStarsFull");
+        _oneStarFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/OneStarsFull");
+        _twoStarFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/TwoStarsFull");
+        _threeStarFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/ThreeStarsFull");
     }
 
     private void GoToLevel(object sender, EventArgs e)
