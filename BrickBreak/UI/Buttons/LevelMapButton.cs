@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary;
 using MonoGameGum.GueDeriving;
 using System;
+using System.Collections.Generic;
 
 namespace BrickBreak.UI;
 
@@ -20,8 +21,6 @@ public class LevelMapButton: Button
     private static Texture2D _circleBronze;
     private static Texture2D _circleSilver;
     private static Texture2D _circleGold;
-    private static Texture2D _pathDisabled;
-    private static Texture2D _pathEnabled;
     private static Texture2D _starEmpty;
     private static Texture2D _starFull;
     private static Texture2D _zeroStarFull;
@@ -34,6 +33,11 @@ public class LevelMapButton: Button
     private readonly static float SIZE = 16f;
     private const float ICON_NORMAL = 100f;
     private const float ICON_FOCUS = 110f;
+
+    private List<LevelMapDotPath> _dotPaths;
+
+    private readonly static Microsoft.Xna.Framework.Color ACTIVE_COLOR = Microsoft.Xna.Framework.Color.White;
+    private readonly static Microsoft.Xna.Framework.Color INACTIVE_COLOR = Microsoft.Xna.Framework.Color.LightGray;
 
     public LevelMapButton(float xPos, float yPos, int level)
     {
@@ -61,19 +65,19 @@ public class LevelMapButton: Button
         icon.YOrigin = RenderingLibrary.Graphics.VerticalAlignment.Center;
         buttonVisual.AddChild(icon);
 
-        var normal = Microsoft.Xna.Framework.Color.LightGray;
-        var active = Microsoft.Xna.Framework.Color.White;
+        _dotPaths = new List<LevelMapDotPath>();
+        _dotPaths.Add(new LevelMapDotPath(20.0f, 30f));
 
         var states = buttonVisual.States;
-        states.Enabled.Apply = () => SetLook(ICON_NORMAL, normal, icon);
-        states.Highlighted.Apply = () => SetLook(ICON_FOCUS, active, icon);        // mouse hover
-        states.Focused.Apply = () => SetLook(ICON_FOCUS, active, icon);            // keyboard/gamepad
-        states.HighlightedFocused.Apply = () => SetLook(ICON_FOCUS, active, icon);
-        states.Pushed.Apply = () => SetLook(ICON_NORMAL, active, icon);
-        states.Disabled.Apply = () => SetLook(ICON_NORMAL, normal, icon);
-        states.DisabledFocused.Apply = () => SetLook(ICON_NORMAL, normal, icon);
+        states.Enabled.Apply = () => SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
+        states.Highlighted.Apply = () => SetLook(ICON_FOCUS, ACTIVE_COLOR, icon);        // mouse hover
+        states.Focused.Apply = () => SetLook(ICON_FOCUS, ACTIVE_COLOR, icon);            // keyboard/gamepad
+        states.HighlightedFocused.Apply = () => SetLook(ICON_FOCUS, ACTIVE_COLOR, icon);
+        states.Pushed.Apply = () => SetLook(ICON_NORMAL, ACTIVE_COLOR, icon);
+        states.Disabled.Apply = () => SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
+        states.DisabledFocused.Apply = () => SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
 
-        SetLook(ICON_NORMAL, normal, icon);
+        SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
 
 
         Text = "";
@@ -82,7 +86,8 @@ public class LevelMapButton: Button
 
         Click += GoToLevel;
 
-        GotFocus += PlaySound;
+        // GotFocus += FocusButton;
+        // LostFocus += UnfocusButton;
     }
 
     public static void LoadContent()
@@ -92,8 +97,6 @@ public class LevelMapButton: Button
         _circleBronze = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleBronze");
         _circleSilver = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleSilver");
         _circleGold = Core.Content.Load<Texture2D>("images/LevelMaps/UI/circleGold");
-        _pathDisabled = Core.Content.Load<Texture2D>("images/LevelMaps/UI/Dot");
-        _pathEnabled = Core.Content.Load<Texture2D>("images/LevelMaps/UI/DotPath");
         _starEmpty = Core.Content.Load<Texture2D>("images/LevelMaps/UI/StarEmpty");
         _starFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/StarFull");
         _zeroStarFull = Core.Content.Load<Texture2D>("images/LevelMaps/UI/ZeroStarsFull");
@@ -105,10 +108,10 @@ public class LevelMapButton: Button
     private void GoToLevel(object sender, EventArgs e)
     {
         Core.ChangeScene(new GameScene(_level));
-        PlaySound(sender, e);
+        FocusButton();
     }
 
-    private void PlaySound(object sender, EventArgs e)
+    private void FocusButton()
     {
         double now = Environment.TickCount64 / 1000.0;
 
@@ -118,7 +121,20 @@ public class LevelMapButton: Button
 
         _lastSoundTime = now;
 
+        foreach(LevelMapDotPath mapDot in _dotPaths)
+        {
+            mapDot.ChangeStatus(DotPathStatus.ENABLED);
+        }
+
         Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
+    }
+
+    private void UnfocusButton()
+    {
+        foreach(LevelMapDotPath mapDot in _dotPaths)
+        {
+            mapDot.ChangeStatus(DotPathStatus.DISABLED);
+        }
     }
 
     private void SetLook(float size, Microsoft.Xna.Framework.Color color, SpriteRuntime icon)
@@ -126,6 +142,22 @@ public class LevelMapButton: Button
         icon.Width = size;     // percent of the button
         icon.Height = size;
         icon.Color = color;
+        if(color == ACTIVE_COLOR)
+        {
+            FocusButton();
+        }
+        else if (color == INACTIVE_COLOR)
+        {
+            UnfocusButton();
+        }
+    }
+
+    public void Draw()
+    {
+        foreach(LevelMapDotPath dot in _dotPaths)
+        {
+            dot.Draw();
+        }
     }
 
 }

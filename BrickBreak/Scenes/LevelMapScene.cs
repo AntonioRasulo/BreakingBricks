@@ -9,6 +9,7 @@ using MonoGameGum;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
 using System;
+using System.Collections.Generic;
 
 namespace BrickBreak.Scenes;
 
@@ -18,7 +19,7 @@ public class LevelMapScene : Scene
 
     private Panel panel;
 
-    private LevelMapButton level1;
+    private List<LevelMapButton> _levels;
 
     public override void LoadContent()
     {
@@ -35,14 +36,19 @@ public class LevelMapScene : Scene
 
         Texture2D levelMapTexture = Content.Load<Texture2D>("images/LevelMaps/UrbanCityMap");
         _map = new Background(levelMapTexture, 0.0f);
+        LevelMapDotPath.LoadContent();
         LevelMapButton.LoadContent();
 
         panel = new ();
         panel.Dock(Gum.Wireframe.Dock.Fill);
         panel.AddToRoot();
 
-        level1 = new LevelMapButton(30.0f, 30.0f, LevelConfig.STARTING_LEVEL);
-        panel.AddChild(level1);
+        _levels = new List<LevelMapButton>();
+        _levels.Add(new LevelMapButton(30.0f, 30.0f, LevelConfig.STARTING_LEVEL));
+        foreach(LevelMapButton mapButton in _levels)
+        {
+            panel.AddChild(mapButton);
+        }
     }
 
     public override void Update(GameTime gameTime)
@@ -62,6 +68,12 @@ public class LevelMapScene : Scene
     {
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
         _map.Draw(Color.White);
+
+        foreach(LevelMapButton mapButton in _levels)
+        {
+            mapButton.Draw();
+        }
+
         Core.SpriteBatch.End();
 
         GumService.Default.Draw();
