@@ -38,6 +38,7 @@ public class LevelMapScene : Scene
         _map = new Background(levelMapTexture, 0.0f);
         LevelMapDotPath.LoadContent();
         LevelMapButton.LoadContent();
+        LevelMapDotsHandler.LoadContent();
 
         panel = new ();
         panel.Dock(Gum.Wireframe.Dock.Fill);
@@ -48,6 +49,11 @@ public class LevelMapScene : Scene
         foreach(LevelConfig levelConfig in LevelRegistry.AllLevels)
         {
             _levels.Add(new LevelMapButton(levelConfig.positionOnLevelMap, levelConfig.positionDotsMap, levelConfig.level));
+
+            foreach(Vector2 positionDotsMap in levelConfig.positionDotsMap)
+            {
+                LevelMapDotsHandler.addDotPath(positionDotsMap, levelConfig.level);
+            }
         }
 
         foreach(LevelMapButton mapButton in _levels)
@@ -74,10 +80,7 @@ public class LevelMapScene : Scene
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
         _map.Draw(Color.White);
 
-        foreach(LevelMapButton mapButton in _levels)
-        {
-            mapButton.Draw();
-        }
+        LevelMapDotsHandler.Draw();
 
         Core.SpriteBatch.End();
 

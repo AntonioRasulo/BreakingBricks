@@ -116,6 +116,7 @@ public class BallsHandler
     public static void ResetPowerUpTimers()
     {
         _ballsFireTimer = 0f;
+        SetBallsFire(false);
     }
 
 }

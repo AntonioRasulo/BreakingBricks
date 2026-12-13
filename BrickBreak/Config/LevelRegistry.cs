@@ -55,6 +55,27 @@ public static class LevelRegistry
                 new(20.0f, 30.0f)
             ],
             level = 0
+        },
+        new LevelConfig // Level 1
+        {
+            Bricks = new List<List<BrickConfig>>
+            {
+                generateRow(screenWidth * 0.3f, screenWidth * 0.05f, 9, screenHeight * 0.4f, BrickType.BIG, BrickColor.VIOLET)
+            },
+            bgDict = new Dictionary<string, float>
+            {
+                {"images/backgrounds/bgNight1/1", 0.0f},
+                {"images/backgrounds/bgNight1/2", 0.0f},
+                {"images/backgrounds/bgNight1/3", 0.0f},
+                {"images/backgrounds/bgNight1/4", 0.0f},
+                {"images/backgrounds/bgNight1/5", 0.0f}
+            },
+            positionOnLevelMap = new Vector2(50.0f, 50.0f),
+            positionDotsMap =
+            [
+                new(40.0f, 50.0f)
+            ],
+            level = 1
         }
     };
 }

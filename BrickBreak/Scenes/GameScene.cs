@@ -662,30 +662,17 @@ public class GameScene : Scene
 
     private void checkChangeScene()
     {
-        if(_bricks.Count == 0)
+        if(_bricks.Count == 0 || _paddle.isDead())
         {
             _score -= _ui.getTimer();
+            _score += SCORE_LEVEL;
             if(_score < 0)
                 _score = 0;
-            _score += SCORE_LEVEL;
+            _ui.resetTimer();
             _ui.UpdateScoreText(_score);
-            _currentLevelIndex++;
-            if(_currentLevelIndex >= LevelRegistry.AllLevels.Count)
-            {
-                Core.ChangeScene(new GameOver(_score));
-            }
-            else
-            {
-                _ui.resetTimer();
-                LoadLevel(LevelRegistry.AllLevels[_currentLevelIndex]);
-            }
-        }
-
-        if(_paddle.isDead())
-        {
             Paddle.ResetPowerUpTimers();
             BallsHandler.ResetPowerUpTimers();
-            Core.ChangeScene(new GameOver(_score));
+            Core.ChangeScene(new LevelMapScene());
         }
     }
 

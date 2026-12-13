@@ -24,11 +24,14 @@ public class LevelMapDotPath
 
     private readonly static float SCALE = 2.0f;
 
-    public LevelMapDotPath(float X, float Y)
+    private int _level;
+
+    public LevelMapDotPath(float X, float Y, int level)
     {
         _status = DotPathStatus.DISABLED;
         ChangeSprite();
         _position = new Vector2(X, Y);
+        _level = level;
     }
 
     public static void LoadContent()
@@ -57,5 +60,10 @@ public class LevelMapDotPath
     public void Draw()
     {
         _dotSprite.Draw(Core.SpriteBatch, _position);
+    }
+
+    public int getLevel()
+    {
+        return _level;
     }
 }

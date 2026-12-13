@@ -35,8 +35,6 @@ public class LevelMapButton: Button
     private const float ICON_NORMAL = 100f;
     private const float ICON_FOCUS = 110f;
 
-    private List<LevelMapDotPath> _dotPaths;
-
     private readonly static Color ACTIVE_COLOR = Color.White;
     private readonly static Color INACTIVE_COLOR = Color.LightGray;
 
@@ -65,13 +63,6 @@ public class LevelMapButton: Button
         icon.XOrigin = RenderingLibrary.Graphics.HorizontalAlignment.Center;
         icon.YOrigin = RenderingLibrary.Graphics.VerticalAlignment.Center;
         buttonVisual.AddChild(icon);
-
-        _dotPaths = [];
-
-        foreach(Vector2 dotPosition in positionDotsMap)
-        {
-            _dotPaths.Add(new LevelMapDotPath(dotPosition.X, dotPosition.Y));
-        }
 
         var states = buttonVisual.States;
         states.Enabled.Apply = () => SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
@@ -126,20 +117,14 @@ public class LevelMapButton: Button
 
         _lastSoundTime = now;
 
-        foreach(LevelMapDotPath mapDot in _dotPaths)
-        {
-            mapDot.ChangeStatus(DotPathStatus.ENABLED);
-        }
+        LevelMapDotsHandler.FocusDots(_level);
 
         Core.Audio.PlaySoundEffect(TitlePanelManager.uiSoundEffect, (float)MathFunctions.NextDouble(-1.0f, 1.0f));
     }
 
     private void UnfocusButton()
     {
-        foreach(LevelMapDotPath mapDot in _dotPaths)
-        {
-            mapDot.ChangeStatus(DotPathStatus.DISABLED);
-        }
+        LevelMapDotsHandler.UnfocusDots(_level);
     }
 
     private void SetLook(float size, Color color, SpriteRuntime icon)
@@ -154,14 +139,6 @@ public class LevelMapButton: Button
         else if (color == INACTIVE_COLOR)
         {
             UnfocusButton();
-        }
-    }
-
-    public void Draw()
-    {
-        foreach(LevelMapDotPath dot in _dotPaths)
-        {
-            dot.Draw();
         }
     }
 
