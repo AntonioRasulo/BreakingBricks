@@ -44,7 +44,12 @@ public class LevelMapScene : Scene
         panel.AddToRoot();
 
         _levels = new List<LevelMapButton>();
-        _levels.Add(new LevelMapButton(30.0f, 30.0f, LevelConfig.STARTING_LEVEL));
+
+        foreach(LevelConfig levelConfig in LevelRegistry.AllLevels)
+        {
+            _levels.Add(new LevelMapButton(levelConfig.positionOnLevelMap, levelConfig.positionDotsMap, levelConfig.level));
+        }
+
         foreach(LevelMapButton mapButton in _levels)
         {
             panel.AddChild(mapButton);

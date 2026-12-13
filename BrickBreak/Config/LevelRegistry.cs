@@ -48,7 +48,13 @@ public static class LevelRegistry
                 {"images/backgrounds/bgNight1/3", 0.0f},
                 {"images/backgrounds/bgNight1/4", 0.0f},
                 {"images/backgrounds/bgNight1/5", 0.0f}
-            }
+            },
+            positionOnLevelMap = new Vector2(30.0f, 30.0f),
+            positionDotsMap =
+            [
+                new(20.0f, 30.0f)
+            ],
+            level = 0
         }
     };
 }

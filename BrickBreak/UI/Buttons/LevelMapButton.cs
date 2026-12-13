@@ -9,6 +9,7 @@ using MonoGameLibrary;
 using MonoGameGum.GueDeriving;
 using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 
 namespace BrickBreak.UI;
 
@@ -36,10 +37,10 @@ public class LevelMapButton: Button
 
     private List<LevelMapDotPath> _dotPaths;
 
-    private readonly static Microsoft.Xna.Framework.Color ACTIVE_COLOR = Microsoft.Xna.Framework.Color.White;
-    private readonly static Microsoft.Xna.Framework.Color INACTIVE_COLOR = Microsoft.Xna.Framework.Color.LightGray;
+    private readonly static Color ACTIVE_COLOR = Color.White;
+    private readonly static Color INACTIVE_COLOR = Color.LightGray;
 
-    public LevelMapButton(float xPos, float yPos, int level)
+    public LevelMapButton(Vector2 position, List<Vector2> positionDotsMap, int level)
     {
         _level = level;
 
@@ -65,8 +66,12 @@ public class LevelMapButton: Button
         icon.YOrigin = RenderingLibrary.Graphics.VerticalAlignment.Center;
         buttonVisual.AddChild(icon);
 
-        _dotPaths = new List<LevelMapDotPath>();
-        _dotPaths.Add(new LevelMapDotPath(20.0f, 30f));
+        _dotPaths = [];
+
+        foreach(Vector2 dotPosition in positionDotsMap)
+        {
+            _dotPaths.Add(new LevelMapDotPath(dotPosition.X, dotPosition.Y));
+        }
 
         var states = buttonVisual.States;
         states.Enabled.Apply = () => SetLook(ICON_NORMAL, INACTIVE_COLOR, icon);
@@ -81,8 +86,8 @@ public class LevelMapButton: Button
 
 
         Text = "";
-        X = xPos;
-        Y = yPos;
+        X = position.X;
+        Y = position.Y;
 
         Click += GoToLevel;
 
@@ -137,7 +142,7 @@ public class LevelMapButton: Button
         }
     }
 
-    private void SetLook(float size, Microsoft.Xna.Framework.Color color, SpriteRuntime icon)
+    private void SetLook(float size, Color color, SpriteRuntime icon)
     {
         icon.Width = size;     // percent of the button
         icon.Height = size;

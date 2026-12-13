@@ -10,8 +10,11 @@ public class LevelConfig
 
     public Dictionary<string, float> bgDict;
 
-    //public List<EnemyConfig> Enemies{get; set;}
-    // later: tilemap, time limit, etc.
+    public Vector2 positionOnLevelMap;
+
+    public List<Vector2> positionDotsMap;
+
+    public int level;
 
     public static readonly int STARTING_LEVEL = 0;
 
